@@ -41,7 +41,7 @@
   --blue:#2b7de9; --blue-2:#1a6bd8; --blue-soft:#e2efff;
   --aqua:#17b8bd; --amber:#e8892b; --violet:#7a72e0;
   --shadow:0 18px 48px #1a4a8a14; --shadow-btn:0 9px 24px #2b7de940;
-  --tile:#fff; --tile-line:#0e2a521a; --dim:none; --light-only:block; --dark-only:none;
+  --tile:#fff; --tile-line:#0e2a521a; --light-only:block; --dark-only:none;
   --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --wrap:1140px;
 }
@@ -50,14 +50,14 @@
   --navy:#eef3ff; --ink:#dbe4f5; --muted:#9aa8c0; --line:#ffffff1c;
   --blue:#5b93ff; --blue-2:#3e7bf0; --blue-soft:#1b2c4f;
   --aqua:#3fd2d6; --amber:#f2a75a; --violet:#a49dff;
-  --tile:#dfe5ee; --tile-line:transparent; --dim:brightness(.78) contrast(1.06); --light-only:none; --dark-only:block;
+  --tile:#dfe5ee; --tile-line:transparent; --light-only:none; --dark-only:block;
   --shadow:0 18px 48px #00000059; --shadow-btn:0 9px 24px #3e7bf040; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0b1324; --surface:#121c31; --surface-2:#16233d;
   --navy:#eef3ff; --ink:#dbe4f5; --muted:#9aa8c0; --line:#ffffff1c;
   --blue:#5b93ff; --blue-2:#3e7bf0; --blue-soft:#1b2c4f;
   --aqua:#3fd2d6; --amber:#f2a75a; --violet:#a49dff;
-  --tile:#dfe5ee; --tile-line:transparent; --dim:brightness(.78) contrast(1.06); --light-only:none; --dark-only:block;
+  --tile:#dfe5ee; --tile-line:transparent; --light-only:none; --dark-only:block;
   --shadow:0 18px 48px #00000059; --shadow-btn:0 9px 24px #3e7bf040; color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -296,9 +296,6 @@ footer a{text-decoration:none;font-weight:600}
 
 /* case-study cards */
 .proj{padding:0;gap:0}
-.proj .thumb{display:block;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:var(--surface-2);position:relative}
-.proj .thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .3s}
-.proj a.thumb:hover img{transform:scale(1.03)}
 .proj-body{padding:26px 28px 28px;display:flex;flex-direction:column;gap:14px;flex:1;position:relative}
 .proj-body > .more,.proj-body > .link-stack{margin-top:auto;align-self:flex-start}
 .proj .sum{color:var(--ink);font-size:1.02rem}
@@ -307,13 +304,12 @@ footer a{text-decoration:none;font-weight:600}
 .cs dt{font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
 .cs dd{margin:0;color:var(--muted);font-size:.94rem;line-height:1.5}
 @media (max-width:520px){.cs > div{grid-template-columns:1fr;gap:2px}}
-.proj-wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
-.proj-wide .thumb{margin:28px 0 0 28px;border:1px solid var(--line);border-radius:14px;aspect-ratio:16/9;align-self:start}
-.proj-wide .courses,.proj-wide > .tags{grid-column:1/-1;margin:0 28px}
+.proj-wide{display:flex}
+.proj-wide .proj-body{max-width:880px}
+.proj-wide .courses,.proj-wide > .tags{margin:0 28px}
 .proj-wide .courses{margin-top:4px}
 .proj-wide > .tags{margin-block:18px 26px}
 div.course:hover{transform:none;border-color:var(--line)}
-@media (max-width:900px){.proj-wide{grid-template-columns:1fr}.proj-wide .thumb{margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0}}
 
 /* experience timeline */
 .timeline{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:0;position:relative}
@@ -347,10 +343,6 @@ div.course:hover{transform:none;border-color:var(--line)}
 @media (max-width:520px){.stats{gap:10px}.stats li{padding:14px}.stats b{font-size:1.2rem}}
 
 /* ---- night mode ---- */
-.light-shot img,.dark-swap img{filter:var(--dim);transition:filter .3s,transform .3s}
-.proj a.thumb:hover img{filter:none}
-.proj .thumb img.on-light{display:var(--light-only)}
-.proj .thumb img.on-dark{display:var(--dark-only)}
 .job-item .logo img,.cert-logo img,.edu-logo img,.licon img{mix-blend-mode:multiply}
 .theme-toggle{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--navy);cursor:pointer;flex:none}
 .theme-toggle:hover{border-color:var(--blue);color:var(--blue)}
@@ -421,7 +413,6 @@ div.course:hover{transform:none;border-color:var(--line)}
     <div class="work" id="work-grid">
 
       <article class="proj ag proj-wide" data-t="id">
-        <div class="thumb light-shot"><img src="images/work/hipaa-courses.webp" alt="Landing page for the four HIPAA security awareness courses" width="800" height="450" loading="lazy"></div>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">eLearning course series</span></div>
           <h3>HIPAA Security Awareness Courses</h3>
@@ -447,7 +438,6 @@ div.course:hover{transform:none;border-color:var(--line)}
       </article>
 
       <article class="proj vg" data-t="id">
-        <a class="thumb" href="https://kylebushwriting.com/samples/EMDAN-Compliance-Training-Sample.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/work/emdan-deck.webp" alt="" width="800" height="450" loading="lazy"></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">Compliance training · Instructor-led</span></div>
           <h3>EMDAN FDA Compliance Training</h3>
@@ -466,7 +456,6 @@ div.course:hover{transform:none;border-color:var(--line)}
       </article>
 
       <article class="proj og" data-t="tw">
-        <a class="thumb light-shot" href="https://kylebushwriting.com/google-maps-guide/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/work/google-maps-guide.webp" alt="" width="800" height="450" loading="lazy"></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">End-user documentation</span></div>
           <h3>Google Maps on the Web: User Guide</h3>
@@ -484,7 +473,6 @@ div.course:hover{transform:none;border-color:var(--line)}
       </article>
 
       <article class="proj bg" data-t="tw">
-        <a class="thumb" href="https://kylebushwriting.com/fhir-r4-quickstart/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="on-light" src="images/work/fhir-quickstart.webp" alt="" width="800" height="450" loading="lazy"><img class="on-dark" src="images/work/fhir-quickstart-dark.webp" alt="" width="800" height="450" loading="lazy"></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">API documentation</span></div>
           <h3>FHIR R4 API Quickstart</h3>
@@ -502,7 +490,6 @@ div.course:hover{transform:none;border-color:var(--line)}
       </article>
 
       <article class="proj vg" data-t="tw">
-        <a class="thumb" href="https://github.com/Bushmage/shiftlog-cli/blob/main/docs/user-guide.md" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/work/shiftlog-cli.webp" alt="" width="800" height="450" loading="lazy"></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">Developer and operator docs</span></div>
           <h3>ShiftLog CLI</h3>
@@ -521,7 +508,6 @@ div.course:hover{transform:none;border-color:var(--line)}
       </article>
 
       <article class="proj bg proj-wide" data-t="tw">
-        <a class="thumb" href="https://github.com/Bushmage/mednotate/blob/main/docs/user-guide.md" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/work/mednotate-cli.webp" alt="" width="800" height="450" loading="lazy"></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">Developer docs</span></div>
           <h3>MedNotate CLI</h3>
