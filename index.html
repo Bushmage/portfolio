@@ -340,6 +340,10 @@ div.course:hover{transform:none;border-color:var(--line)}
 .skill-rows dt{font-weight:700;color:var(--navy);font-size:.95rem}
 .skill-rows dd{margin:2px 0 0;color:var(--muted);font-size:.93rem;line-height:1.55}
 .more-recs{margin-top:20px}
+.access-note{margin:0 28px 16px;padding:14px 16px;border-radius:12px;background:var(--blue-soft);border:1px solid var(--line);color:var(--ink);font-size:.93rem;line-height:1.5}
+.access-note b{color:var(--navy)}
+.access-note a{font-weight:700;text-decoration:none;white-space:nowrap}
+.access-note a:hover{text-decoration:underline}
 @media (max-width:520px){.stats{gap:10px}.stats li{padding:14px}.stats b{font-size:1.2rem}}
 
 /* ---- night mode ---- */
@@ -416,7 +420,7 @@ div.course:hover{transform:none;border-color:var(--line)}
         <div class="proj-body">
           <div class="proj-top"><span class="cat">eLearning course series</span></div>
           <h3>HIPAA Security Awareness Courses</h3>
-          <p class="sum">Four short, scenario-based security awareness courses for small healthcare practices.</p>
+          <p class="sum">Four short, scenario-based security awareness courses from a paid HIPAA compliance curriculum I offer to healthcare facilities.</p>
           <dl class="cs">
             <div><dt>Challenge</dt><dd>Small practices need HIPAA security training that busy staff will actually finish and remember.</dd></div>
             <div><dt>Audience</dt><dd>Front desk, clinical, and billing staff at small healthcare practices.</dd></div>
@@ -425,9 +429,10 @@ div.course:hover{transform:none;border-color:var(--line)}
             <div><dt>Deliverables</dt><dd>4 courses of 15–20 minutes each, with 30 lessons, 45 knowledge checks, and 4 graded quizzes.</dd></div>
           </dl>
         </div>
-        <!-- Course tiles are not linked while the courses are re-exported. To restore, change each <div class="course"> back to
-             <a class="course" href="https://bushmage.github.io/courses/FOLDER/index.html" target="_blank" rel="noopener"> and add
-             <span class="course-go">Launch course ↗</span>. Folders: phishing, passwords-mfa, devices-email, ai-tools. -->
+        <!-- Course tiles are intentionally unlinked: the courses are part of a paid curriculum and links are shared on request.
+             To link them, change each <div class="course"> to <a class="course" href="https://bushmage.github.io/courses/FOLDER/index.html" target="_blank" rel="noopener">
+             and add <span class="course-go">Launch course ↗</span>. Folders: phishing, passwords-mfa, devices-email, ai-tools. -->
+        <p class="access-note"><b>Paid curriculum.</b> These courses aren't public. Links to the full courses are available on request. <a href="mailto:bushkm01@gmail.com?subject=HIPAA%20course%20access%20request">Request course links →</a></p>
         <div class="courses">
           <div class="course"><span class="course-code">TC-101</span><b>Phishing and Social Engineering</b><span class="course-desc">Spot warning signs in emails, texts, calls, and visitors, then pause, check, and report.</span><span class="course-meta">~20 minutes · 9 lessons · 18 knowledge checks</span></div>
           <div class="course"><span class="course-code">TC-102</span><b>Passwords, MFA, and Account Security</b><span class="course-desc">Build strong passphrases, protect your login, and know what to do with an unexpected sign-in prompt.</span><span class="course-meta">~20 minutes · 7 lessons · 8 knowledge checks</span></div>
