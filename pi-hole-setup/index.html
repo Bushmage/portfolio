@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block Ads on Your Whole Network with Pi-hole | Kyle Bush</title>
+<meta name="description" content="A how-to guide for setting up network-wide ad blocking on a Raspberry Pi, with testing, recovery, and troubleshooting. A technical writing sample by Kyle Bush.">
+<meta name="author" content="Kyle Bush">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kylebushwriting.com/pi-hole-setup/">
+<meta name="theme-color" content="#2b7de9">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Block Ads on Your Whole Network with Pi-hole">
+<meta property="og:description" content="A how-to guide for setting up network-wide ad blocking on a Raspberry Pi, with testing, recovery, and troubleshooting. A technical writing sample by Kyle Bush.">
+<meta property="og:url" content="https://kylebushwriting.com/pi-hole-setup/">
+<meta property="og:image" content="https://kylebushwriting.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b7de9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#f2f8ff; --surface:#ffffff; --surface-2:#eaf3ff;
+  --navy:#0e2a52; --ink:#1a3358; --muted:#58698a; --line:#0e2a521c;
+  --blue:#2b7de9; --blue-soft:#e2efff;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --shadow:0 18px 48px #1a4a8a14;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1324; --surface:#121c31; --surface-2:#16233d;
+  --navy:#eef3ff; --ink:#dbe4f5; --muted:#9aa8c0; --line:#ffffff1c;
+  --blue:#5b93ff; --blue-soft:#1b2c4f; --shadow:0 18px 48px #00000059; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16.5px/1.7 var(--font);margin:0}
+a{color:var(--blue)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.top{padding:18px 0;border-bottom:1px solid var(--line)}
+.top a{font-weight:600;text-decoration:none}
+header.doc{padding:44px 0 8px}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:var(--blue-soft);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+h1{color:var(--navy);font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:16px 0 10px}
+.by{color:var(--muted);margin:0 0 8px}
+article{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:8px 28px 36px;margin:20px 0 48px}
+h2,h3{color:var(--navy);line-height:1.2;letter-spacing:-.02em}
+h2{font-size:1.65rem;margin:2.2em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article>h2:first-child{border-top:0;margin-top:1.2em}
+h3{font-size:1.2rem;margin:1.8em 0 .4em}
+li{margin:.3em 0}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:.92em}
+figure{margin:1.6em 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+figcaption{color:var(--muted);font-size:.88rem;line-height:1.5;margin-top:.6em}
+.tw{overflow-x:auto;margin:1.2em 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border:1px solid var(--line)}
+th{background:var(--surface-2);color:var(--navy)}
+footer{color:var(--muted);font-size:.88rem;padding-bottom:40px}
+@media (max-width:560px){article{padding:4px 18px 28px;border-radius:14px}}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;overflow-x:auto;font-size:.88rem;line-height:1.5;margin:.7em 0 1em}
+pre code{background:none;padding:0;font-size:1em}
+.lede{font-size:1.08rem}
+.note{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:1.2em 0;background:var(--surface-2)}
+.note p{margin:0}
+.warn{background:#fff4df;border-color:#e0a83a;color:#4a3200}
+.check{background:#e6f6ec;border-color:#5fae80;color:#123d25}
+.warn strong,.check strong{color:inherit}
+.note code{background:#ffffff80}
+figure svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+svg text{font-family:var(--font);fill:var(--navy)}
+.next{display:block;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:1.6em 0 0;background:var(--blue-soft);text-decoration:none;color:var(--navy);font-weight:700}
+.next span{display:block;font-weight:400;font-size:.94rem;color:var(--ink)}
+.toc{columns:2;column-gap:32px;padding-left:20px;margin:1em 0}
+.toc li{break-inside:avoid;margin:0 0 .4em}
+@media (max-width:560px){.toc{columns:1}th,td{padding:8px 9px}}
+@media (prefers-color-scheme:dark){.warn{background:#3a2c0e;border-color:#8d6a22;color:#ffe9bd}.check{background:#12301f;border-color:#2f6b48;color:#cdf0dc}.note code{background:#00000040}}
+@media print{.top,.next{display:none}body{background:#fff}article{box-shadow:none;border:0;padding:0}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Block Ads on Your Whole Network with Pi-hole", "description": "A how-to guide for setting up network-wide ad blocking on a Raspberry Pi, with testing, recovery, and troubleshooting. A technical writing sample by Kyle Bush.", "url": "https://kylebushwriting.com/pi-hole-setup/", "inLanguage": "en", "keywords": "How-to guide, Pi-hole, Raspberry Pi, DNS", "author": {"@type": "Person", "name": "Kyle Bush", "url": "https://kylebushwriting.com/", "jobTitle": "Technical Writer"}, "image": "https://kylebushwriting.com/og-image.png"}</script>
+</head>
+<body>
+<div class="top"><div class="wrap"><a href="https://kylebushwriting.com/#portfolio">&larr; Kyle Bush, Technical Writer</a></div></div>
+<main class="wrap">
+<header class="doc">
+<span class="pill">Technical writing sample &middot; How-to guide</span>
+<h1>Block Ads on Your Whole Network with Pi-hole</h1>
+<p class="by">By Kyle Bush &middot; December 2026</p>
+</header>
+<article>
+<h2 id="about-this-guide">About this guide</h2>
+<p class="lede">This guide turns a Raspberry Pi into an ad blocker for your whole home network. Once it is running, phones, computers, TVs, and tablets on your network are covered without installing anything on them.</p>
+<p>It uses Pi-hole, a free, open-source program. It continues from <a href="https://kylebushwriting.com/raspberry-pi-3-setup/">Assemble and Boot a Raspberry Pi 3</a>, but any Raspberry Pi that runs a current version of Raspberry Pi OS and accepts SSH sign-in works.</p>
+<h3 id="how-it-works">How it works</h3>
+<p>Before a device can load anything from a website, it asks a DNS server for that site's address. DNS is the internet's address book. You will make Pi-hole the DNS server for your network. It answers normal requests as usual and refuses to give out the addresses of known ad and tracking servers, so those ads never load.</p>
+<figure>
+<svg viewBox="0 0 680 330" role="img" aria-labelledby="g1t g1d">
+<title id="g1t">How Pi-hole answers requests</title>
+<desc id="g1d">Devices on the home network send every address request to the Pi-hole. If the name is not on the blocklist, Pi-hole gets the real address from an upstream DNS provider and the site loads. If the name is on the blocklist, Pi-hole answers 0.0.0.0 and the ad does not load.</desc>
+<defs><style>.b{fill:var(--blue-soft);stroke:var(--navy);stroke-width:2}.t{font-size:19px;font-weight:700;text-anchor:middle}.s{font-size:16px;text-anchor:middle}.a{stroke:var(--navy);stroke-width:2.5;fill:none}.r{stroke:#d64545}.g{stroke:#2f9e5b}</style>
+<marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--navy)"/></marker>
+<marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f9e5b"/></marker>
+<marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d64545"/></marker></defs>
+<rect class="b" x="16" y="115" width="150" height="100" rx="12"/><text class="t" x="91" y="158">Your devices</text><text class="s" x="91" y="184">phone, TV, PC</text>
+<rect class="b" x="262" y="115" width="150" height="100" rx="12"/><text class="t" x="337" y="158">Pi-hole</text><text class="s" x="337" y="184">checks the list</text>
+<path class="a" d="M166 165h92" marker-end="url(#m1)"/><text class="s" x="212" y="150">request</text>
+<rect class="b" x="490" y="24" width="174" height="100" rx="12"/><text class="t" x="577" y="66">Not on the list</text><text class="s" x="577" y="92">the site loads</text>
+<rect class="b" x="490" y="206" width="174" height="100" rx="12"/><text class="t" x="577" y="248">On the list</text><text class="s" x="577" y="274">the ad is blocked</text>
+<path class="a g" d="M412 145C450 145 450 78 486 76" marker-end="url(#m2)"/>
+<path class="a r" d="M412 185C450 185 450 254 486 256" marker-end="url(#m3)"/>
+</svg>
+<figcaption>Figure 1. Pi-hole checks each address request against a blocklist before it answers.</figcaption></figure>
+<h3 id="what-it-cannot-block">What it cannot block</h3>
+<ul>
+<li><strong>Ads that come from the same address as the content.</strong> YouTube ads are the best-known example.</li>
+<li><strong>Devices that use a different DNS server.</strong> VPNs, some browsers' "secure DNS" setting, and phones on mobile data all go around Pi-hole.</li>
+</ul>
+
+<h2 id="before-you-begin">Before you begin</h2>
+<p>You need:</p>
+<ul>
+<li>A Raspberry Pi on your home network, and the username and password you use to sign in to it with SSH.</li>
+<li>An Ethernet connection for the Pi, if you can. Wi-Fi works, but every device will now depend on this connection.</li>
+<li>The address, username, and password for your router's settings page. They are often on a label on the router.</li>
+<li>Permission from whoever manages the network.</li>
+</ul>
+<div class="note warn"><p><strong>Important: your network will depend on the Pi.</strong> If the Pi is off, devices that use it cannot find websites. To recover at any time, follow <a href="#undo">Undo the change</a>. Read it before you start.</p></div>
+<div class="note"><p><strong>Privacy:</strong> By default, Pi-hole records which sites each device looks up, and anyone with the password can see that list. Tell the people you live with. You can turn this off during installation.</p></div>
+<p>The examples use <code>192.168.1.50</code> for the Pi and <code>192.168.1.1</code> for the router. Yours may differ. Record your own as you go:</p>
+<div class="tw"><table>
+<thead><tr><th>Record this</th><th>Example</th><th>Yours</th></tr></thead>
+<tbody>
+<tr><td>Pi address (Step 1)</td><td><code>192.168.1.50</code></td><td></td></tr>
+<tr><td>Router address (Step 1)</td><td><code>192.168.1.1</code></td><td></td></tr>
+<tr><td>Router's original DNS setting (Step 5)</td><td>Automatic</td><td></td></tr>
+</tbody></table></div>
+
+<h2 id="step-1">Step 1. Give the Pi a permanent address</h2>
+<p>Routers can change a device's address at any time. Reserve one for the Pi so that your devices can always find it.</p>
+<ol>
+<li>On your computer, open <strong>Terminal</strong> (Mac or Linux) or <strong>PowerShell</strong> (Windows) and sign in to the Pi. Replace <code>yourname</code> with your username.
+<pre><code>ssh yourname@homepi.local</code></pre></li>
+<li>Show the Pi's address, and record the first number in the result.
+<pre><code>hostname -I</code></pre></li>
+<li>Show the router's address. It is the number after <code>default via</code>.
+<pre><code>ip route</code></pre></li>
+<li>In a web browser, go to the router's address and sign in.</li>
+<li>Find the setting that reserves an address. Look for <strong>DHCP reservation</strong>, <strong>Address reservation</strong>, or <strong>Static lease</strong>.</li>
+<li>Select the Pi from the list of devices, reserve its current address, and save.</li>
+<li>Restart the Pi, wait about a minute, and sign in again.
+<pre><code>sudo reboot</code></pre></li>
+</ol>
+<div class="note check"><p><strong>Check:</strong> Run <code>hostname -I</code> again. It shows the address that you reserved.</p></div>
+
+<h2 id="step-2">Step 2. Install Pi-hole</h2>
+<p>Download the official installer to the Pi, then run it. Saving the file first gives you the chance to read it before it runs.</p>
+<ol>
+<li>Update the Pi.
+<pre><code>sudo apt update
+sudo apt full-upgrade</code></pre></li>
+<li>Download the installer.
+<pre><code>wget -O basic-install.sh https://install.pi-hole.net</code></pre></li>
+<li>Optional: read the installer. Press <strong>Space</strong> to page down and <strong>Q</strong> to quit.
+<pre><code>less basic-install.sh</code></pre></li>
+<li>Run the installer.
+<pre><code>sudo bash basic-install.sh</code></pre></li>
+<li>Answer each screen using the table below. Use the arrow keys or <strong>Tab</strong> to move, and <strong>Enter</strong> to choose.</li>
+</ol>
+<div class="tw"><table>
+<thead><tr><th>Screen</th><th>What to choose</th></tr></thead>
+<tbody>
+<tr><td><strong>Pi-hole Automated Installer</strong></td><td><strong>OK</strong></td></tr>
+<tr><td><strong>Open Source Software</strong></td><td><strong>OK</strong></td></tr>
+<tr><td><strong>Static IP Needed</strong></td><td>Move to <strong>Continue</strong>, then press <strong>Enter</strong>. <strong>Exit</strong> is selected at first, so pressing <strong>Enter</strong> too soon ends the installation. See Figure 2</td></tr>
+<tr><td><strong>Choose An Interface</strong></td><td><strong>eth0</strong> for a cable or <strong>wlan0</strong> for Wi-Fi. Press <strong>Space</strong> to mark it, then choose <strong>Select</strong>. This screen appears only if the Pi has more than one connection</td></tr>
+<tr><td><strong>Select Upstream DNS Provider</strong></td><td>The service that answers requests Pi-hole does not block. <strong>Quad9 (filtered, DNSSEC)</strong> also blocks known harmful sites. You can change this later</td></tr>
+<tr><td><strong>Blocklists</strong></td><td><strong>Yes</strong>, to use the suggested list</td></tr>
+<tr><td><strong>Enable Logging</strong></td><td><strong>Yes</strong>, so that you can see what was blocked. Choose <strong>No</strong> if you do not want a record</td></tr>
+<tr><td><strong>Select a privacy mode</strong></td><td><strong>0 Show everything</strong>. Steps 6 and 7 rely on this. Higher numbers hide more</td></tr>
+</tbody></table></div>
+<figure>
+<svg viewBox="0 0 680 270" role="img" aria-labelledby="g2t g2d">
+<title id="g2t">The Static IP Needed screen</title>
+<desc id="g2d">A text dialog with two buttons, Continue on the left and Exit on the right. Exit is highlighted when the screen opens. An arrow points to Continue with the instruction to move here first.</desc>
+<rect x="0" y="0" width="680" height="270" fill="#1d4e9c"/>
+<rect x="90" y="26" width="500" height="160" fill="#dfe3ea"/>
+<text x="340" y="56" text-anchor="middle" style="fill:#1d3c78;font-size:20px;font-weight:700">Static IP Needed</text>
+<rect x="116" y="76" width="448" height="8" fill="#b3bbc9"/><rect x="116" y="94" width="400" height="8" fill="#b3bbc9"/><rect x="116" y="112" width="424" height="8" fill="#b3bbc9"/>
+<text x="250" y="164" text-anchor="middle" style="fill:#1a1a1a;font-size:19px;font-family:monospace">&lt;Continue&gt;</text>
+<rect x="386" y="143" width="88" height="30" fill="#1d4e9c"/><text x="430" y="164" text-anchor="middle" style="fill:#fff;font-size:19px;font-family:monospace">&lt;Exit&gt;</text>
+<path d="M250 222v-42" stroke="#ffd166" stroke-width="4"/><path d="M250 172l-9 15h18z" fill="#ffd166"/>
+<text x="250" y="246" text-anchor="middle" style="fill:#fff;font-size:18px;font-weight:700">Move here first</text>
+<text x="430" y="212" text-anchor="middle" style="fill:#fff;font-size:18px">Selected at first</text>
+</svg>
+<figcaption>Figure 2. The Static IP Needed screen, redrawn and simplified. You completed what it asks for in Step 1.</figcaption></figure>
+<ol start="6">
+<li>Wait for the <strong>Installation Complete!</strong> screen. It shows the Pi's address and a temporary password. Choose <strong>OK</strong>.</li>
+</ol>
+<div class="note check"><p><strong>Check:</strong> Run <code>pihole status</code>. The result says that blocking is enabled.</p></div>
+
+<h2 id="step-3">Step 3. Set your password and open the dashboard</h2>
+<ol>
+<li>Replace the temporary password. Do not leave it blank, or anyone on your network can change your settings.
+<pre><code>sudo pihole setpassword</code></pre></li>
+<li>In a web browser on your computer, go to the Pi's address followed by <code>/admin</code>.
+<pre><code>http://192.168.1.50/admin</code></pre></li>
+<li>Sign in with your new password.</li>
+</ol>
+<div class="note check"><p><strong>Check:</strong> The dashboard opens, and <strong>Domains on Lists</strong> shows a number above zero.</p></div>
+
+<h2 id="step-4">Step 4. Test before you change the network</h2>
+<p>Ask Pi-hole two questions directly from your computer. Nothing else on your network changes yet, so a problem found here affects no one.</p>
+<ol>
+<li>Open a new <strong>Terminal</strong> or <strong>PowerShell</strong> window on your computer. Do not sign in to the Pi.</li>
+<li>Ask for an ordinary site. Use your Pi's address at the end.
+<pre><code>nslookup raspberrypi.com 192.168.1.50</code></pre></li>
+<li>Ask for a known ad server.
+<pre><code>nslookup doubleclick.net 192.168.1.50</code></pre></li>
+</ol>
+<div class="note check"><p><strong>Check:</strong> The ordinary site returns a real address. The ad server returns <code>0.0.0.0</code>, which means Pi-hole blocked it. If either result is different, go to <a href="#troubleshooting">Troubleshooting</a> and do not continue to Step 5.</p></div>
+
+<h2 id="step-5">Step 5. Point your network at Pi-hole</h2>
+<p>Change one router setting so that every device uses Pi-hole. Menu names vary by router.</p>
+<ol>
+<li>Sign in to your router's settings page.</li>
+<li>Find the <strong>DHCP</strong> settings. They are usually under <strong>LAN</strong>, <strong>Local network</strong>, or <strong>DHCP server</strong>. Do not use the DNS boxes under <strong>WAN</strong> or <strong>Internet</strong>.</li>
+<li>Record the current DNS setting. You need it if you undo this change.</li>
+<li>Enter the Pi's address as the primary DNS server.</li>
+<li>Leave the secondary DNS server blank. Devices can use either server at any time, so a second one lets ads through. It is not a backup.</li>
+<li>Save the change.</li>
+</ol>
+<p><strong>If your router does not let you change DNS,</strong> you can set the Pi's address as the DNS server in the network settings of each device instead.</p>
+<div class="note warn"><p><strong>Warning: do not open or forward port 53 on your router.</strong> Pi-hole is for your home network only. If it can be reached from the internet, strangers can misuse it.</p></div>
+
+<h2 id="step-6">Step 6. Confirm that it works</h2>
+<ol>
+<li>On a phone or computer, turn Wi-Fi off and on again so that it picks up the new setting. Other devices switch over by themselves, usually within a day.</li>
+<li>On that device, visit a news site that normally shows ads.</li>
+<li>In the Pi-hole dashboard, select <strong>Query Log</strong>.</li>
+</ol>
+<div class="note check"><p><strong>Check:</strong> The log lists requests from that device, and <strong>Queries Blocked</strong> on the dashboard goes up as you browse. Your whole network now uses Pi-hole.</p></div>
+
+<h2 id="step-7">Step 7. Fix a site that stops working</h2>
+<p>Now and then, the blocklist includes something that a site needs. Confirm that Pi-hole is the cause, then allow only that one name.</p>
+<ol>
+<li>Sign in to the Pi and pause blocking for five minutes.
+<pre><code>sudo pihole disable 5m</code></pre></li>
+<li>Reload the site. If it still does not work, Pi-hole is not the cause.</li>
+<li>If the site works, wait for blocking to turn back on, then reload the site so that it fails again.</li>
+<li>In the dashboard, select <strong>Query Log</strong> and look for blocked entries from your device at that moment.</li>
+<li>Select <strong>Allow</strong> next to the entry that looks related to the site, then reload the site. If it still fails, try the next entry.</li>
+</ol>
+
+<h2 id="keep-it-running">Keep it running</h2>
+<div class="tw"><table>
+<thead><tr><th>Task</th><th>How often</th><th>Command</th></tr></thead>
+<tbody>
+<tr><td>Update Raspberry Pi OS</td><td>Monthly</td><td><code>sudo apt update</code>, then <code>sudo apt full-upgrade</code></td></tr>
+<tr><td>Update Pi-hole</td><td>Monthly</td><td><code>sudo pihole -up</code></td></tr>
+<tr><td>Update the blocklist</td><td>Automatic, weekly</td><td>None. To update it now, use <code>sudo pihole -g</code></td></tr>
+<tr><td>Shut down before unplugging</td><td>Every time</td><td><code>sudo poweroff</code></td></tr>
+</tbody></table></div>
+<p>Websites are unavailable to your devices for a short time while the Pi updates or restarts.</p>
+
+<h2 id="undo">Undo the change</h2>
+<p>To return your network to how it was, for example if the Pi fails:</p>
+<ol>
+<li>In a web browser, go to your router's address. This works even when websites do not load.</li>
+<li>In the <strong>DHCP</strong> settings, restore the DNS setting that you recorded in Step 5. If you did not record it, choose <strong>Automatic</strong> or clear the box.</li>
+<li>Save, then turn Wi-Fi off and on again on each device.</li>
+<li>To remove Pi-hole from the Pi as well, sign in to the Pi and run this command. Do this only after the first three steps.
+<pre><code>sudo pihole uninstall</code></pre></li>
+</ol>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="tw"><table>
+<thead><tr><th>Problem</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>No device can open any website</td><td>Check that the Pi has power and a network connection. If you cannot fix it quickly, <a href="#undo">undo the change</a></td></tr>
+<tr><td>The installer closed at <strong>Static IP Needed</strong></td><td><strong>Exit</strong> was selected. Run <code>sudo bash basic-install.sh</code> again and move to <strong>Continue</strong></td></tr>
+<tr><td>The test in Step 4 times out</td><td>Check the Pi's address with <code>hostname -I</code>. Then run <code>pihole status</code> on the Pi</td></tr>
+<tr><td>The ad server returns a real address</td><td>Make sure the Pi's address is at the end of the command. Then update the blocklist with <code>sudo pihole -g</code> and try again</td></tr>
+<tr><td>One device still shows ads</td><td>Reconnect it to Wi-Fi. Turn off any VPN and the browser's secure DNS setting, and check that no second DNS server is set</td></tr>
+<tr><td>The dashboard page does not open</td><td>Include <code>/admin</code> at the end, and use <code>http</code>, not <code>https</code></td></tr>
+<tr><td>You forgot the dashboard password</td><td>Sign in to the Pi and run <code>sudo pihole setpassword</code></td></tr>
+</tbody></table></div>
+
+<h2 id="sources">Sources</h2>
+<p>Installation methods, screen names, and commands come from the official Pi-hole documentation and source code (version 6), checked in December 2026.</p>
+<ul>
+<li><a href="https://docs.pi-hole.net/main/prerequisites/">Pi-hole documentation: Prerequisites</a></li>
+<li><a href="https://docs.pi-hole.net/main/basic-install/">Pi-hole documentation: Installation</a></li>
+<li><a href="https://docs.pi-hole.net/main/post-install/">Pi-hole documentation: Post-install</a></li>
+<li><a href="https://www.raspberrypi.com/documentation/computers/configuration.html">Raspberry Pi documentation: Configuration</a></li>
+</ul>
+</article>
+<footer>
+<p>This is an independent portfolio sample. It is not affiliated with or endorsed by Pi-hole LLC or Raspberry Pi Ltd. Written by Kyle Bush. <a href="https://kylebushwriting.com/">Back to portfolio</a></p>
+</footer>
+</main>
+</body>
+</html>

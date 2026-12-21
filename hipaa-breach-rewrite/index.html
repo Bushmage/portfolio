@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before and After: The HIPAA Breach Notification Rule | Kyle Bush</title>
+<meta name="description" content="A federal regulation rewritten as a one-page guide for small clinics, with the original text and the reasoning. A technical writing sample by Kyle Bush.">
+<meta name="author" content="Kyle Bush">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kylebushwriting.com/hipaa-breach-rewrite/">
+<meta name="theme-color" content="#2b7de9">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Before and After: The HIPAA Breach Notification Rule">
+<meta property="og:description" content="A federal regulation rewritten as a one-page guide for small clinics, with the original text and the reasoning. A technical writing sample by Kyle Bush.">
+<meta property="og:url" content="https://kylebushwriting.com/hipaa-breach-rewrite/">
+<meta property="og:image" content="https://kylebushwriting.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b7de9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#f2f8ff; --surface:#ffffff; --surface-2:#eaf3ff;
+  --navy:#0e2a52; --ink:#1a3358; --muted:#58698a; --line:#0e2a521c;
+  --blue:#2b7de9; --blue-soft:#e2efff;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --shadow:0 18px 48px #1a4a8a14;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1324; --surface:#121c31; --surface-2:#16233d;
+  --navy:#eef3ff; --ink:#dbe4f5; --muted:#9aa8c0; --line:#ffffff1c;
+  --blue:#5b93ff; --blue-soft:#1b2c4f; --shadow:0 18px 48px #00000059; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16.5px/1.7 var(--font);margin:0}
+a{color:var(--blue)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.top{padding:18px 0;border-bottom:1px solid var(--line)}
+.top a{font-weight:600;text-decoration:none}
+header.doc{padding:44px 0 8px}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:var(--blue-soft);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+h1{color:var(--navy);font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:16px 0 10px}
+.by{color:var(--muted);margin:0 0 8px}
+article{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:8px 28px 36px;margin:20px 0 48px}
+h2,h3{color:var(--navy);line-height:1.2;letter-spacing:-.02em}
+h2{font-size:1.65rem;margin:2.2em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article>h2:first-child{border-top:0;margin-top:1.2em}
+h3{font-size:1.2rem;margin:1.8em 0 .4em}
+li{margin:.3em 0}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:.92em}
+figure{margin:1.6em 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+figcaption{color:var(--muted);font-size:.88rem;line-height:1.5;margin-top:.6em}
+.tw{overflow-x:auto;margin:1.2em 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border:1px solid var(--line)}
+th{background:var(--surface-2);color:var(--navy)}
+footer{color:var(--muted);font-size:.88rem;padding-bottom:40px}
+@media (max-width:560px){article{padding:4px 18px 28px;border-radius:14px}}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;overflow-x:auto;font-size:.88rem;line-height:1.5;margin:.7em 0 1em}
+pre code{background:none;padding:0;font-size:1em}
+.lede{font-size:1.08rem}
+.note{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:1.2em 0;background:var(--surface-2)}
+.note p{margin:0}
+.warn{background:#fff4df;border-color:#e0a83a;color:#4a3200}
+.check{background:#e6f6ec;border-color:#5fae80;color:#123d25}
+.warn strong,.check strong{color:inherit}
+.note code{background:#ffffff80}
+figure svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+svg text{font-family:var(--font);fill:var(--navy)}
+.next{display:block;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:1.6em 0 0;background:var(--blue-soft);text-decoration:none;color:var(--navy);font-weight:700}
+.next span{display:block;font-weight:400;font-size:.94rem;color:var(--ink)}
+.toc{columns:2;column-gap:32px;padding-left:20px;margin:1em 0}
+.toc li{break-inside:avoid;margin:0 0 .4em}
+@media (max-width:560px){.toc{columns:1}th,td{padding:8px 9px}}
+@media (prefers-color-scheme:dark){.warn{background:#3a2c0e;border-color:#8d6a22;color:#ffe9bd}.check{background:#12301f;border-color:#2f6b48;color:#cdf0dc}.note code{background:#00000040}}
+@media print{.top,.next{display:none}body{background:#fff}article{box-shadow:none;border:0;padding:0}}
+.sheet{background:#fff;color:#1b2433;border:1px solid #c9d3e2;border-radius:6px;padding:26px 28px;font-size:.92rem;line-height:1.45;box-shadow:0 14px 36px #1a4a8a22}
+.sheet h2.sh-t{font-size:1.6rem;margin:0 0 4px;padding:0;border:0;color:#0e2a52}
+.sheet h3{font-size:1.02rem;margin:1.05em 0 .25em;color:#1558b0;letter-spacing:-.01em}
+.sheet .sh-c>div>h3:first-child{margin-top:0}
+.sheet p{margin:0 0 .45em}.sheet ul{margin:.2em 0 .5em;padding-left:1.15em}.sheet li{margin:.16em 0}
+.sheet .sh-k{background:#0e2a52;color:#fff;border-radius:8px;padding:11px 15px;margin:12px 0 16px}.sheet .sh-k p{margin:0}
+.sheet .sh-c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+.sheet table{font-size:.88rem;margin:.3em 0 0}.sheet th,.sheet td{padding:5px 8px;border:1px solid #c9d3e2;color:#1b2433}.sheet th{background:#e6effb;color:#0e2a52}
+.sheet .sh-f{font-size:.8rem;color:#4b5870;border-top:1px solid #c9d3e2;margin:14px 0 0;padding-top:9px}
+@media (max-width:760px){.sheet{padding:18px 16px}.sheet .sh-c{grid-template-columns:minmax(0,1fr);gap:4px}.sheet .sh-c>div+div>h3:first-child{margin-top:.8em}}
+.wrap.wide{max-width:1040px}
+.wide article>p,.wide article>ul,.wide article>.note{max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:1.4em 0}
+.stats div{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stats b{display:block;font-size:1.5rem;line-height:1.2;color:var(--navy);letter-spacing:-.02em}
+.stats span{font-size:.88rem;color:var(--muted)}
+.src{height:480px;overflow-y:auto;background:#fff;color:#111;border:1px solid #b9b9b9;border-radius:4px;padding:22px 26px;font:400 .92rem/1.5 "Times New Roman",Times,serif}
+.src:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.src p{margin:0 0 .7em}.src .src-t{font-weight:700;font-size:1.08em}.src h4{font-size:1em;margin:1.2em 0 .5em;color:#111}
+.src .i1{margin-left:1.6em}.src .i2{margin-left:3.2em}.src .i3{margin-left:4.8em}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:1em 0}
+.ba>div{border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.ba>div:first-child{background:#fff;color:#111;font-family:"Times New Roman",Times,serif;border-color:#b9b9b9}
+.ba>div:last-child{background:var(--blue-soft)}
+.ba h4{font:700 .82rem var(--font);margin:0 0 .5em;color:inherit}.ba p{margin:0 0 .5em}.ba .cite{font-size:.88rem;color:#555}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ba{grid-template-columns:minmax(0,1fr)}.src{padding:16px;height:420px}.src .i1{margin-left:.8em}.src .i2{margin-left:1.6em}.src .i3{margin-left:2.4em}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Before and After: The HIPAA Breach Notification Rule", "description": "A federal regulation rewritten as a one-page guide for small clinics, with the original text and the reasoning. A technical writing sample by Kyle Bush.", "url": "https://kylebushwriting.com/hipaa-breach-rewrite/", "inLanguage": "en", "keywords": "Plain language, HIPAA, Before and after, Editing", "author": {"@type": "Person", "name": "Kyle Bush", "url": "https://kylebushwriting.com/", "jobTitle": "Technical Writer"}, "image": "https://kylebushwriting.com/og-image.png"}</script>
+</head>
+<body>
+<div class="top"><div class="wrap wide"><a href="https://kylebushwriting.com/#portfolio">&larr; Kyle Bush, Technical Writer</a></div></div>
+<main class="wrap wide">
+<header class="doc">
+<span class="pill">Technical writing sample &middot; Plain-language rewrite</span>
+<h1>Before and After: The HIPAA Breach Notification Rule</h1>
+<p class="by">By Kyle Bush &middot; December 2026</p>
+</header>
+<article>
+<h2 id="at-a-glance">At a glance</h2>
+<p class="lede">The HIPAA Breach Notification Rule tells healthcare providers what to do when patient information gets out. It is written for lawyers. The person who needs it is often a clinic manager with a problem and a deadline. This sample turns the full rule into one page that person can act on.</p>
+<div class="stats">
+<div><b>1,972</b><span>words in the rule</span></div>
+<div><b>634</b><span>words on the page</span></div>
+<div><b>15 to 7</b><span>reading grade level</span></div>
+<div><b>23 to 12</b><span>average words per sentence</span></div>
+</div>
+<div class="tw"><table><tbody>
+<tr><th>Source</th><td>45 CFR Part 164, Subpart D (sections 164.400 to 164.414), current as of December 17, 2026</td></tr>
+<tr><th>Reader</th><td>Staff and privacy officers at small clinics, with no legal training</td></tr>
+<tr><th>Reader's question</th><td>"Something went wrong. What do I have to do, and by when?"</td></tr>
+<tr><th>Limits</th><td>One printed page. No change to what the rule requires</td></tr>
+</tbody></table></div>
+<p><a href="#before">See the original</a> &middot; <a href="#after">See the one-pager</a> &middot; <a href="#side-by-side">Compare passages</a> &middot; <a href="#where-it-went">Trace every requirement</a></p>
+
+<h2 id="before">Before: the federal regulation</h2>
+<p>This is the complete text of the rule, unedited. Scroll inside the box to read it.</p>
+<div class="src" tabindex="0" role="region" aria-label="Full text of 45 CFR Part 164, Subpart D">
+<p class="src-t">Subpart D&mdash;Notification in the Case of Breach of Unsecured Protected Health Information</p>
+<h4>§ 164.400 Applicability.</h4>
+<p>The requirements of this subpart shall apply with respect to breaches of protected health information occurring on or after September 23, 2009.</p>
+<h4>§ 164.402 Definitions.</h4>
+<p>As used in this subpart, the following terms have the following meanings:</p>
+<p>Breach means the acquisition, access, use, or disclosure of protected health information in a manner not permitted under subpart E of this part which compromises the security or privacy of the protected health information.</p>
+<p class="i1">(1) Breach excludes:</p>
+<p class="i2">(i) Any unintentional acquisition, access, or use of protected health information by a workforce member or person acting under the authority of a covered entity or a business associate, if such acquisition, access, or use was made in good faith and within the scope of authority and does not result in further use or disclosure in a manner not permitted under subpart E of this part.</p>
+<p class="i2">(ii) Any inadvertent disclosure by a person who is authorized to access protected health information at a covered entity or business associate to another person authorized to access protected health information at the same covered entity or business associate, or organized health care arrangement in which the covered entity participates, and the information received as a result of such disclosure is not further used or disclosed in a manner not permitted under subpart E of this part.</p>
+<p class="i2">(iii) A disclosure of protected health information where a covered entity or business associate has a good faith belief that an unauthorized person to whom the disclosure was made would not reasonably have been able to retain such information.</p>
+<p class="i1">(2) Except as provided in paragraph (1) of this definition, an acquisition, access, use, or disclosure of protected health information in a manner not permitted under subpart E is presumed to be a breach unless the covered entity or business associate, as applicable, demonstrates that there is a low probability that the protected health information has been compromised based on a risk assessment of at least the following factors:</p>
+<p class="i2">(i) The nature and extent of the protected health information involved, including the types of identifiers and the likelihood of re-identification;</p>
+<p class="i2">(ii) The unauthorized person who used the protected health information or to whom the disclosure was made;</p>
+<p class="i2">(iii) Whether the protected health information was actually acquired or viewed; and</p>
+<p class="i2">(iv) The extent to which the risk to the protected health information has been mitigated.</p>
+<p>Unsecured protected health information means protected health information that is not rendered unusable, unreadable, or indecipherable to unauthorized persons through the use of a technology or methodology specified by the Secretary in the guidance issued under section 13402(h)(2) of Public Law 111-5.</p>
+<h4>§ 164.404 Notification to individuals.</h4>
+<p>(a) Standard —</p>
+<p class="i1">(1) General rule. A covered entity shall, following the discovery of a breach of unsecured protected health information, notify each individual whose unsecured protected health information has been, or is reasonably believed by the covered entity to have been, accessed, acquired, used, or disclosed as a result of such breach.</p>
+<p class="i1">(2) Breaches treated as discovered. For purposes of paragraph (a)(1) of this section, §§ 164.406(a), and 164.408(a), a breach shall be treated as discovered by a covered entity as of the first day on which such breach is known to the covered entity, or, by exercising reasonable diligence would have been known to the covered entity. A covered entity shall be deemed to have knowledge of a breach if such breach is known, or by exercising reasonable diligence would have been known, to any person, other than the person committing the breach, who is a workforce member or agent of the covered entity (determined in accordance with the federal common law of agency).</p>
+<p>(b) Implementation specification: Timeliness of notification. Except as provided in § 164.412, a covered entity shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach.</p>
+<p>(c) Implementation specifications: Content of notification —</p>
+<p class="i1">(1) Elements. The notification required by paragraph (a) of this section shall include, to the extent possible:</p>
+<p class="i2">(A) A brief description of what happened, including the date of the breach and the date of the discovery of the breach, if known;</p>
+<p class="i2">(B) A description of the types of unsecured protected health information that were involved in the breach (such as whether full name, social security number, date of birth, home address, account number, diagnosis, disability code, or other types of information were involved);</p>
+<p class="i2">(C) Any steps individuals should take to protect themselves from potential harm resulting from the breach;</p>
+<p class="i2">(D) A brief description of what the covered entity involved is doing to investigate the breach, to mitigate harm to individuals, and to protect against any further breaches; and</p>
+<p class="i2">(E) Contact procedures for individuals to ask questions or learn additional information, which shall include a toll-free telephone number, an e-mail address, Web site, or postal address.</p>
+<p class="i1">(2) Plain language requirement. The notification required by paragraph (a) of this section shall be written in plain language.</p>
+<p>(d) Implementation specifications: Methods of individual notification. The notification required by paragraph (a) of this section shall be provided in the following form:</p>
+<p class="i1">(1) Written notice. (i) Written notification by first-class mail to the individual at the last known address of the individual or, if the individual agrees to electronic notice and such agreement has not been withdrawn, by electronic mail. The notification may be provided in one or more mailings as information is available.</p>
+<p class="i2">(ii) If the covered entity knows the individual is deceased and has the address of the next of kin or personal representative of the individual (as specified under § 164.502(g)(4) of subpart E), written notification by first-class mail to either the next of kin or personal representative of the individual. The notification may be provided in one or more mailings as information is available.</p>
+<p class="i1">(2) Substitute notice. In the case in which there is insufficient or out-of-date contact information that precludes written notification to the individual under paragraph (d)(1)(i) of this section, a substitute form of notice reasonably calculated to reach the individual shall be provided. Substitute notice need not be provided in the case in which there is insufficient or out-of-date contact information that precludes written notification to the next of kin or personal representative of the individual under paragraph (d)(1)(ii).</p>
+<p class="i2">(i) In the case in which there is insufficient or out-of-date contact information for fewer than 10 individuals, then such substitute notice may be provided by an alternative form of written notice, telephone, or other means.</p>
+<p class="i2">(ii) In the case in which there is insufficient or out-of-date contact information for 10 or more individuals, then such substitute notice shall:</p>
+<p class="i3">(A) Be in the form of either a conspicuous posting for a period of 90 days on the home page of the Web site of the covered entity involved, or conspicuous notice in major print or broadcast media in geographic areas where the individuals affected by the breach likely reside; and</p>
+<p class="i3">(B) Include a toll-free phone number that remains active for at least 90 days where an individual can learn whether the individual's unsecured protected health information may be included in the breach.</p>
+<p class="i1">(3) Additional notice in urgent situations. In any case deemed by the covered entity to require urgency because of possible imminent misuse of unsecured protected health information, the covered entity may provide information to individuals by telephone or other means, as appropriate, in addition to notice provided under paragraph (d)(1) of this section.</p>
+<h4>§ 164.406 Notification to the media.</h4>
+<p>(a) Standard. For a breach of unsecured protected health information involving more than 500 residents of a State or jurisdiction, a covered entity shall, following the discovery of the breach as provided in § 164.404(a)(2), notify prominent media outlets serving the State or jurisdiction.</p>
+<p>(b) Implementation specification: Timeliness of notification. Except as provided in § 164.412, a covered entity shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach.</p>
+<p>(c) Implementation specifications: Content of notification. The notification required by paragraph (a) of this section shall meet the requirements of § 164.404(c).</p>
+<h4>§ 164.408 Notification to the Secretary.</h4>
+<p>(a) Standard. A covered entity shall, following the discovery of a breach of unsecured protected health information as provided in § 164.404(a)(2), notify the Secretary.</p>
+<p>(b) Implementation specifications: Breaches involving 500 or more individuals. For breaches of unsecured protected health information involving 500 or more individuals, a covered entity shall, except as provided in § 164.412, provide the notification required by paragraph (a) of this section contemporaneously with the notice required by § 164.404(a) and in the manner specified on the HHS Web site.</p>
+<p>(c) Implementation specifications: Breaches involving less than 500 individuals. For breaches of unsecured protected health information involving less than 500 individuals, a covered entity shall maintain a log or other documentation of such breaches and, not later than 60 days after the end of each calendar year, provide the notification required by paragraph (a) of this section for breaches discovered during the preceding calendar year, in the manner specified on the HHS web site.</p>
+<h4>§ 164.410 Notification by a business associate.</h4>
+<p>(a) Standard —</p>
+<p class="i1">(1) General rule. A business associate shall, following the discovery of a breach of unsecured protected health information, notify the covered entity of such breach.</p>
+<p class="i1">(2) Breaches treated as discovered. For purposes of paragraph (a)(1) of this section, a breach shall be treated as discovered by a business associate as of the first day on which such breach is known to the business associate or, by exercising reasonable diligence, would have been known to the business associate. A business associate shall be deemed to have knowledge of a breach if the breach is known, or by exercising reasonable diligence would have been known, to any person, other than the person committing the breach, who is an employee, officer, or other agent of the business associate (determined in accordance with the Federal common law of agency).</p>
+<p>(b) Implementation specifications: Timeliness of notification. Except as provided in § 164.412, a business associate shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach.</p>
+<p>(c) Implementation specifications: Content of notification.</p>
+<p class="i1">(1) The notification required by paragraph (a) of this section shall include, to the extent possible, the identification of each individual whose unsecured protected health information has been, or is reasonably believed by the business associate to have been, accessed, acquired, used, or disclosed during the breach.</p>
+<p class="i1">(2) A business associate shall provide the covered entity with any other available information that the covered entity is required to include in notification to the individual under § 164.404(c) at the time of the notification required by paragraph (a) of this section or promptly thereafter as information becomes available.</p>
+<h4>§ 164.412 Law enforcement delay.</h4>
+<p>If a law enforcement official states to a covered entity or business associate that a notification, notice, or posting required under this subpart would impede a criminal investigation or cause damage to national security, a covered entity or business associate shall:</p>
+<p>(a) If the statement is in writing and specifies the time for which a delay is required, delay such notification, notice, or posting for the time period specified by the official; or</p>
+<p>(b) If the statement is made orally, document the statement, including the identity of the official making the statement, and delay the notification, notice, or posting temporarily and no longer than 30 days from the date of the oral statement, unless a written statement as described in paragraph (a) of this section is submitted during that time.</p>
+<h4>§ 164.414 Administrative requirements and burden of proof.</h4>
+<p>(a) Administrative requirements. A covered entity is required to comply with the administrative requirements of § 164.530(b), (d), (e), (g), (h), (i), and (j) with respect to the requirements of this subpart.</p>
+<p>(b) Burden of proof. In the event of a use or disclosure in violation of subpart E, the covered entity or business associate, as applicable, shall have the burden of demonstrating that all notifications were made as required by this subpart or that the use or disclosure did not constitute a breach, as defined at § 164.402.</p>
+</div>
+<h3 id="why-it-is-hard">Why it is hard to use</h3>
+<ul>
+<li><strong>The deadline is buried.</strong> It first appears in the third section, after the definitions.</li>
+<li><strong>Tasks are organized by legal topic, not by what to do next.</strong> The answer to "Who do I tell?" is spread across three sections.</li>
+<li><strong>Cross-references interrupt the reader.</strong> Four separate provisions send the reader to section 164.412 for an exception.</li>
+<li><strong>Key terms look alike.</strong> "500 or more individuals" and "more than 500 residents" trigger different duties in neighboring sections.</li>
+</ul>
+
+<h2 id="after">After: the one-pager</h2>
+<p>The same rule, arranged in the order that a clinic would act. <a href="https://kylebushwriting.com/hipaa-breach-rewrite/hipaa-breach-one-pager.pdf">Download the one-page PDF</a>.</p>
+<div class="sheet">
+<div class="sh-h"><h2 class="sh-t">What to do if patient information is exposed</h2>
+<p>For staff and privacy officers at small clinics. Covers the federal HIPAA Breach Notification Rule.</p></div>
+<div class="sh-k"><p><b>Your deadline:</b> notify patients without unreasonable delay, and <b>no later than 60 calendar days</b> after discovery. The clock starts on the first day that anyone on your staff, or an agent of your clinic, knew about the breach or reasonably should have known. The person who caused it does not count.</p></div>
+<div class="sh-c">
+<div>
+<h3>1. Report it inside the clinic today</h3>
+<p>Tell your privacy officer. Write down what happened and the date you found out.</p>
+<h3>2. Decide whether it is a breach</h3>
+<p>You do <b>not</b> need to send notices if one of these is true:</p>
+<ul>
+<li>The information was unreadable to outsiders, using a method HHS accepts, such as encryption.</li>
+<li>Someone working for you opened it by mistake, in good faith and within their job, and it was not misused or shared further.</li>
+<li>One authorized person sent it by mistake to another at the same organization, and it was not misused or shared further.</li>
+<li>You believe in good faith that the person who received it could not have kept it.</li>
+</ul>
+<p><b>Otherwise, treat it as a breach</b> unless a risk assessment shows a low probability that the information was compromised. Consider at least:</p>
+<ul>
+<li>what the information was, and how easily it could identify someone</li>
+<li>who used it or received it</li>
+<li>whether anyone actually took or viewed it</li>
+<li>how far you have reduced the risk</li>
+</ul>
+<h3>3. Notify the right people</h3>
+<table>
+<thead><tr><th>Who</th><th>When</th><th>Deadline</th></tr></thead>
+<tbody>
+<tr><td>Each affected patient</td><td>Every breach</td><td>Without unreasonable delay, 60 days at most</td></tr>
+<tr><td>Major news outlets</td><td><b>More than 500</b> residents of one state or jurisdiction</td><td>Without unreasonable delay, 60 days at most</td></tr>
+<tr><td>HHS, on its website</td><td><b>500 or more</b> people</td><td>Same time as patients</td></tr>
+<tr><td>HHS, on its website</td><td><b>Fewer than 500</b> people</td><td>Log it now. Report within 60 days after the calendar year ends</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>4. Write the notice in plain language</h3>
+<p>Include as much of this as you can:</p>
+<ul>
+<li>what happened, the date it happened, and the date you discovered it</li>
+<li>the types of information involved, such as names, Social Security numbers, or diagnoses</li>
+<li>what patients should do to protect themselves</li>
+<li>what you are doing to investigate, limit the harm, and prevent another breach</li>
+<li>how to ask questions: a toll-free number, email address, website, or postal address</li>
+</ul>
+<h3>5. Send it the right way</h3>
+<ul>
+<li><b>Most patients:</b> first-class mail to the last known address. Use email only if the patient agreed to it.</li>
+<li><b>Patient has died:</b> mail the next of kin or personal representative, if you have the address.</li>
+<li><b>No good address, fewer than 10 patients:</b> use another written notice, phone, or other means.</li>
+<li><b>No good address, 10 or more patients:</b> post a notice on your home page for 90 days, or use major print or broadcast media where the patients likely live. Include a toll-free number that works for at least 90 days.</li>
+<li><b>Misuse could happen soon:</b> you may also call. A call does not replace the written notice.</li>
+</ul>
+<h3>If a vendor discovers the breach</h3>
+<p>The vendor must tell you without unreasonable delay, within 60 days of discovering it, and identify the patients affected. Notifying them is still your responsibility.</p>
+<h3>If law enforcement asks you to wait</h3>
+<p>Wait only if an official says that notices would harm a criminal investigation or national security. <b>In writing:</b> wait for the time they specify. <b>Out loud:</b> write down the request and the official's name, and wait no more than 30 days unless you get it in writing.</p>
+<h3>Keep proof</h3>
+<p>You must be able to show that you sent every required notice, or that the event was not a breach.</p>
+</div>
+</div>
+<p class="sh-f">Plain-language summary of 45 CFR 164.400 to 164.414, current as of December 17, 2026. HHS is the U.S. Department of Health and Human Services. State law may set shorter deadlines. This is not legal advice.</p>
+
+</div>
+
+<h2 id="side-by-side">Four passages, side by side</h2>
+<h3>1. The deadline</h3>
+<div class="ba"><div><h4>Before</h4><p>[&hellip;] a covered entity shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach.</p><p class="cite">&sect; 164.404(b)</p></div>
+<div><h4>After</h4><p><b>Your deadline:</b> notify patients without unreasonable delay, and <b>no later than 60 calendar days</b> after discovery.</p></div></div>
+<p><strong>What changed:</strong> The deadline moved to the top of the page. "Without unreasonable delay" stayed, because 60 days is the outer limit, not the target. Cutting that phrase would make the page simpler and wrong.</p>
+<h3>2. Is it a breach?</h3>
+<div class="ba"><div><h4>Before</h4><p>[&hellip;] an acquisition, access, use, or disclosure of protected health information in a manner not permitted under subpart E is presumed to be a breach unless the covered entity or business associate, as applicable, demonstrates that there is a low probability that the protected health information has been compromised based on a risk assessment [&hellip;]</p><p class="cite">&sect; 164.402, "Breach," paragraph (2)</p></div>
+<div><h4>After</h4><p><b>Otherwise, treat it as a breach</b> unless a risk assessment shows a low probability that the information was compromised.</p></div></div>
+<p><strong>What changed:</strong> A legal presumption became an instruction. The reader learns the default action first, then the exception.</p>
+<h3>3. Who to notify</h3>
+<div class="ba"><div><h4>Before</h4><p>For a breach of unsecured protected health information involving more than 500 residents of a State or jurisdiction, a covered entity shall [&hellip;] notify prominent media outlets serving the State or jurisdiction.</p><p class="cite">&sect; 164.406(a)</p><p>For breaches of unsecured protected health information involving 500 or more individuals, a covered entity shall [&hellip;] provide the notification required by paragraph (a) of this section contemporaneously with the notice required by &sect; 164.404(a) [&hellip;]</p><p class="cite">&sect; 164.408(b)</p></div>
+<div><h4>After</h4><table><thead><tr><th>Who</th><th>When</th></tr></thead><tbody><tr><td>Major news outlets</td><td><b>More than 500</b> residents of one state or jurisdiction</td></tr><tr><td>HHS, on its website</td><td><b>500 or more</b> people</td></tr></tbody></table></div></div>
+<p><strong>What changed:</strong> Three sections became one table. The two thresholds look like a typo when they sit together, so both are bold. The difference is real: a breach of exactly 500 people must be reported to HHS when patients are notified, but does not require a media notice.</p>
+<h3>4. When law enforcement steps in</h3>
+<div class="ba"><div><h4>Before</h4><p>If the statement is made orally, document the statement, including the identity of the official making the statement, and delay the notification, notice, or posting temporarily and no longer than 30 days from the date of the oral statement, unless a written statement as described in paragraph (a) of this section is submitted during that time.</p><p class="cite">&sect; 164.412(b)</p></div>
+<div><h4>After</h4><p><b>Out loud:</b> write down the request and the official's name, and wait no more than 30 days unless you get it in writing.</p></div></div>
+<p><strong>What changed:</strong> One 56-word instruction became one of 23 words. The action, the record to keep, and the limit are all still there.</p>
+
+<h2 id="where-it-went">Where every requirement went</h2>
+<p>A plain-language version is only useful if it is still correct. This table traces each part of the rule to the one-pager.</p>
+<div class="tw"><table>
+<thead><tr><th>Regulation</th><th>What it covers</th><th>On the one-pager</th></tr></thead>
+<tbody>
+<tr><td>164.400</td><td>Applies to breaches since September 23, 2009</td><td>Left out. Every new breach is covered</td></tr>
+<tr><td>164.402</td><td>Definition of a breach, exceptions, and risk factors</td><td>Step 2</td></tr>
+<tr><td>164.402</td><td>Definition of unsecured information</td><td>Step 2, first bullet</td></tr>
+<tr><td>164.404(a)</td><td>Duty to notify, and when discovery happens</td><td>Deadline box and step 3</td></tr>
+<tr><td>164.404(b)</td><td>Time limit</td><td>Deadline box and step 3</td></tr>
+<tr><td>164.404(c)</td><td>Content of the notice</td><td>Step 4</td></tr>
+<tr><td>164.404(d)</td><td>How to send the notice</td><td>Step 5</td></tr>
+<tr><td>164.406</td><td>Media notice</td><td>Step 3, row 2</td></tr>
+<tr><td>164.408</td><td>Notice to HHS</td><td>Step 3, rows 3 and 4</td></tr>
+<tr><td>164.410</td><td>Vendors ("business associates")</td><td>"If a vendor discovers the breach"</td></tr>
+<tr><td>164.412</td><td>Law enforcement delay</td><td>"If law enforcement asks you to wait"</td></tr>
+<tr><td>164.414(a)</td><td>Policies, training, and other administrative duties</td><td>Left out. These are standing duties, not steps in a response</td></tr>
+<tr><td>164.414(b)</td><td>Burden of proof</td><td>"Keep proof"</td></tr>
+</tbody></table></div>
+<h3 id="added">What was added</h3>
+<p>Two things on the one-pager are not in the rule. Step 1, telling the privacy officer, is there because the clock can start before the right person knows. The footer mentions state law because some states set shorter deadlines.</p>
+<h3 id="simplified">What was simplified</h3>
+<ul>
+<li>"Covered entity" became "you" or "your clinic," because the page has one reader.</li>
+<li>"Business associate" became "vendor." The legal term is broader, so a clinic should check its contracts if it is unsure who counts.</li>
+<li>"Unsecured protected health information" became "patient information," with the encryption exception stated separately.</li>
+<li>The exception for mistakes between authorized people also covers organized health care arrangements, such as a clinic and hospital that share patients. The one-pager covers only the common case.</li>
+<li>Notices may be sent in more than one mailing as facts come in. The one-pager says only to include as much as you can.</li>
+</ul>
+
+<h2 id="method">How it was measured</h2>
+<p>Grade level is the Flesch-Kincaid score. Both versions were measured the same way: section headings were left out, each paragraph or bullet ended a sentence, and semicolons and colons were treated as sentence breaks. That method is generous to the regulation. The one-pager's grade level and sentence length also leave out its table. Its word count includes everything on the page.</p>
+<h2 id="sources">Source and use</h2>
+<p>Original text: <a href="https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D">45 CFR Part 164, Subpart D, Electronic Code of Federal Regulations</a>. Federal regulations are in the public domain. The one-pager is a writing sample and not legal advice. A clinic should have its compliance officer or attorney review it before use.</p>
+</article>
+<footer>
+<p>This is an independent portfolio sample. It is not affiliated with or endorsed by the U.S. Department of Health and Human Services. Rewritten by Kyle Bush. <a href="https://kylebushwriting.com/">Back to portfolio</a></p>
+</footer>
+</main>
+</body>
+</html>

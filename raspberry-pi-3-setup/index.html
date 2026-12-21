@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assemble and Boot a Raspberry Pi 3 | Kyle Bush</title>
+<meta name="description" content="A step-by-step assembly and first-start guide for the Raspberry Pi 3, with a check after every stage. A technical writing sample by Kyle Bush.">
+<meta name="author" content="Kyle Bush">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kylebushwriting.com/raspberry-pi-3-setup/">
+<meta name="theme-color" content="#2b7de9">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Assemble and Boot a Raspberry Pi 3">
+<meta property="og:description" content="A step-by-step assembly and first-start guide for the Raspberry Pi 3, with a check after every stage. A technical writing sample by Kyle Bush.">
+<meta property="og:url" content="https://kylebushwriting.com/raspberry-pi-3-setup/">
+<meta property="og:image" content="https://kylebushwriting.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b7de9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#f2f8ff; --surface:#ffffff; --surface-2:#eaf3ff;
+  --navy:#0e2a52; --ink:#1a3358; --muted:#58698a; --line:#0e2a521c;
+  --blue:#2b7de9; --blue-soft:#e2efff;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --shadow:0 18px 48px #1a4a8a14;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1324; --surface:#121c31; --surface-2:#16233d;
+  --navy:#eef3ff; --ink:#dbe4f5; --muted:#9aa8c0; --line:#ffffff1c;
+  --blue:#5b93ff; --blue-soft:#1b2c4f; --shadow:0 18px 48px #00000059; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16.5px/1.7 var(--font);margin:0}
+a{color:var(--blue)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.top{padding:18px 0;border-bottom:1px solid var(--line)}
+.top a{font-weight:600;text-decoration:none}
+header.doc{padding:44px 0 8px}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:var(--blue-soft);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+h1{color:var(--navy);font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:16px 0 10px}
+.by{color:var(--muted);margin:0 0 8px}
+article{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:8px 28px 36px;margin:20px 0 48px}
+h2,h3{color:var(--navy);line-height:1.2;letter-spacing:-.02em}
+h2{font-size:1.65rem;margin:2.2em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}
+article>h2:first-child{border-top:0;margin-top:1.2em}
+h3{font-size:1.2rem;margin:1.8em 0 .4em}
+li{margin:.3em 0}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:.92em}
+figure{margin:1.6em 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+figcaption{color:var(--muted);font-size:.88rem;line-height:1.5;margin-top:.6em}
+.tw{overflow-x:auto;margin:1.2em 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border:1px solid var(--line)}
+th{background:var(--surface-2);color:var(--navy)}
+footer{color:var(--muted);font-size:.88rem;padding-bottom:40px}
+@media (max-width:560px){article{padding:4px 18px 28px;border-radius:14px}}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;overflow-x:auto;font-size:.88rem;line-height:1.5;margin:.7em 0 1em}
+pre code{background:none;padding:0;font-size:1em}
+.lede{font-size:1.08rem}
+.note{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:1.2em 0;background:var(--surface-2)}
+.note p{margin:0}
+.warn{background:#fff4df;border-color:#e0a83a;color:#4a3200}
+.check{background:#e6f6ec;border-color:#5fae80;color:#123d25}
+.warn strong,.check strong{color:inherit}
+.note code{background:#ffffff80}
+figure svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+svg text{font-family:var(--font);fill:var(--navy)}
+.next{display:block;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:1.6em 0 0;background:var(--blue-soft);text-decoration:none;color:var(--navy);font-weight:700}
+.next span{display:block;font-weight:400;font-size:.94rem;color:var(--ink)}
+.toc{columns:2;column-gap:32px;padding-left:20px;margin:1em 0}
+.toc li{break-inside:avoid;margin:0 0 .4em}
+@media (max-width:560px){.toc{columns:1}th,td{padding:8px 9px}}
+@media (prefers-color-scheme:dark){.warn{background:#3a2c0e;border-color:#8d6a22;color:#ffe9bd}.check{background:#12301f;border-color:#2f6b48;color:#cdf0dc}.note code{background:#00000040}}
+@media print{.top,.next{display:none}body{background:#fff}article{box-shadow:none;border:0;padding:0}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Assemble and Boot a Raspberry Pi 3", "description": "A step-by-step assembly and first-start guide for the Raspberry Pi 3, with a check after every stage. A technical writing sample by Kyle Bush.", "url": "https://kylebushwriting.com/raspberry-pi-3-setup/", "inLanguage": "en", "keywords": "How-to guide, Raspberry Pi 3, Work instructions", "author": {"@type": "Person", "name": "Kyle Bush", "url": "https://kylebushwriting.com/", "jobTitle": "Technical Writer"}, "image": "https://kylebushwriting.com/og-image.png"}</script>
+</head>
+<body>
+<div class="top"><div class="wrap"><a href="https://kylebushwriting.com/#portfolio">&larr; Kyle Bush, Technical Writer</a></div></div>
+<main class="wrap">
+<header class="doc">
+<span class="pill">Technical writing sample &middot; How-to guide</span>
+<h1>Assemble and Boot a Raspberry Pi&nbsp;3</h1>
+<p class="by">By Kyle Bush &middot; December 2026</p>
+</header>
+<article>
+<h2 id="about-this-guide">About this guide</h2>
+<p class="lede">This guide takes a Raspberry Pi 3 from a box of parts to a small computer that you can sign in to over your home network. You do not need a monitor or keyboard for the Pi, and you do not need experience with electronics.</p>
+<p>It covers the Raspberry Pi 3 Model B and Model B+. The parts list is based on the CanaKit Raspberry Pi 3 Ultimate Starter Kit, but any kit with the same parts works. Case designs differ, so follow your case's leaflet if it disagrees with Stage 3.</p>
+<p><strong>How to read the steps.</strong></p>
+<ul>
+<li>Work through the stages in order. Each one ends with a <strong>Check</strong>. If a check fails, go to <a href="#troubleshooting">Troubleshooting</a> before you continue.</li>
+<li>Bold text is a label you see on screen or on a part.</li>
+<li>Type commands exactly as shown, then press <strong>Enter</strong>. Replace <code>yourname</code> with the username you choose in Stage 1.</li>
+</ul>
+<ol class="toc">
+<li><a href="#stage-1">Prepare the microSD card</a></li>
+<li><a href="#stage-2">Prepare the board</a></li>
+<li><a href="#stage-3">Fit the board in the case</a></li>
+<li><a href="#stage-4">Connect the card, network, and power</a></li>
+<li><a href="#stage-5">Sign in from your computer</a></li>
+<li><a href="#stage-6">Update and confirm the build</a></li>
+</ol>
+
+<h2 id="before-you-begin">Before you begin</h2>
+<h3 id="gather-the-parts">Gather the parts</h3>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>Quantity</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Raspberry Pi 3 board</td><td>1</td><td>Model B or B+. Leave it in its bag until Stage 2</td></tr>
+<tr><td>microSD card</td><td>1</td><td>8 GB or larger. Stage 1 erases everything on it</td></tr>
+<tr><td>Power supply</td><td>1</td><td>Micro USB, 5 V, 2.5 A. A phone charger may not supply enough power</td></tr>
+<tr><td>Case</td><td>1</td><td>Made for the Raspberry Pi 3</td></tr>
+<tr><td>Heat sinks</td><td>1 or 2</td><td>With adhesive backing. The number varies by kit</td></tr>
+<tr><td>Ethernet cable</td><td>1</td><td>Optional. You can use Wi-Fi instead</td></tr>
+</tbody></table></div>
+<p>You also need a Windows, Mac, or Linux computer with a microSD card reader, and the name and password of your Wi-Fi network if you are not using a cable. Put the kit's breadboard, wires, LEDs, and resistors aside. This guide does not use them.</p>
+<h3 id="protect-the-board">Protect the board and yourself</h3>
+<div class="note warn"><p><strong>Caution: static electricity can damage the board without any visible sign.</strong> Work on a bare table, not on carpet or fabric. Touch an unpainted, grounded metal object before you pick up the board, and hold the board by its edges.</p></div>
+<div class="note warn"><p><strong>Caution: connect power last.</strong> The Pi has no power switch and starts as soon as it gets power. Unplug it before you touch the board, add a heat sink, or remove the microSD card. Never rest a powered board on metal.</p></div>
+<h3 id="learn-the-board">Learn the board</h3>
+<p>Turn the board so that the double row of pins runs along the top edge, as in Figure 1. The rest of this guide uses these numbers.</p>
+<figure>
+<svg viewBox="0 0 680 480" role="img" aria-labelledby="f1t f1d">
+<title id="f1t">Raspberry Pi 3 board layout</title>
+<desc id="f1d">The board seen from above with the GPIO pins along the top edge. The microSD slot is under the left edge. Power, HDMI, and audio are along the bottom edge from left to right. Two pairs of USB ports and the Ethernet port are on the right edge. The main processor is left of center and the smaller USB and network chip is right of center.</desc>
+<defs><style>
+.bd{fill:var(--blue-soft);stroke:var(--navy);stroke-width:2.5}.pt{fill:var(--surface);stroke:var(--navy);stroke-width:2}.ch{fill:var(--navy)}
+.cl{fill:var(--blue)}.cn{fill:#fff!important;font-weight:800;font-size:20px;text-anchor:middle}.ld{stroke:var(--blue);stroke-width:2.5;fill:none}
+</style></defs>
+<rect class="bd" x="46" y="36" width="570" height="384" rx="20"/>
+<g class="pt"><circle cx="68" cy="58" r="8"/><circle cx="462" cy="58" r="8"/><circle cx="68" cy="398" r="8"/><circle cx="462" cy="398" r="8"/></g>
+<rect class="pt" x="92" y="46" width="346" height="34" rx="3"/>
+<g class="ch"><circle cx="106.0" cy="56" r="3.6"/><circle cx="106.0" cy="70" r="3.6"/><circle cx="122.8" cy="56" r="3.6"/><circle cx="122.8" cy="70" r="3.6"/><circle cx="139.6" cy="56" r="3.6"/><circle cx="139.6" cy="70" r="3.6"/><circle cx="156.4" cy="56" r="3.6"/><circle cx="156.4" cy="70" r="3.6"/><circle cx="173.2" cy="56" r="3.6"/><circle cx="173.2" cy="70" r="3.6"/><circle cx="190.0" cy="56" r="3.6"/><circle cx="190.0" cy="70" r="3.6"/><circle cx="206.8" cy="56" r="3.6"/><circle cx="206.8" cy="70" r="3.6"/><circle cx="223.6" cy="56" r="3.6"/><circle cx="223.6" cy="70" r="3.6"/><circle cx="240.4" cy="56" r="3.6"/><circle cx="240.4" cy="70" r="3.6"/><circle cx="257.2" cy="56" r="3.6"/><circle cx="257.2" cy="70" r="3.6"/><circle cx="274.0" cy="56" r="3.6"/><circle cx="274.0" cy="70" r="3.6"/><circle cx="290.8" cy="56" r="3.6"/><circle cx="290.8" cy="70" r="3.6"/><circle cx="307.6" cy="56" r="3.6"/><circle cx="307.6" cy="70" r="3.6"/><circle cx="324.4" cy="56" r="3.6"/><circle cx="324.4" cy="70" r="3.6"/><circle cx="341.2" cy="56" r="3.6"/><circle cx="341.2" cy="70" r="3.6"/><circle cx="358.0" cy="56" r="3.6"/><circle cx="358.0" cy="70" r="3.6"/><circle cx="374.8" cy="56" r="3.6"/><circle cx="374.8" cy="70" r="3.6"/><circle cx="391.6" cy="56" r="3.6"/><circle cx="391.6" cy="70" r="3.6"/><circle cx="408.4" cy="56" r="3.6"/><circle cx="408.4" cy="70" r="3.6"/><circle cx="425.2" cy="56" r="3.6"/><circle cx="425.2" cy="70" r="3.6"/></g>
+<path class="pt" d="M36 184h64v88h-64z" stroke-dasharray="7 5"/>
+<rect class="ch" x="186" y="166" width="96" height="96" rx="6"/>
+<rect class="ch" x="396" y="238" width="62" height="62" rx="5"/>
+<rect class="pt" x="88" y="382" width="58" height="48" rx="4"/>
+<rect class="pt" x="212" y="360" width="104" height="72" rx="4"/>
+<rect class="pt" x="384" y="350" width="48" height="88" rx="4"/>
+<rect class="pt" x="508" y="52" width="128" height="94" rx="4"/><path class="ld" style="stroke:var(--navy)" d="M508 99h128"/>
+<rect class="pt" x="508" y="172" width="128" height="94" rx="4"/><path class="ld" style="stroke:var(--navy)" d="M508 219h128"/>
+<rect class="pt" x="492" y="292" width="144" height="110" rx="4"/>
+<circle cx="60" cy="338" r="7" fill="#d64545"/><circle cx="60" cy="362" r="7" fill="#2f9e5b"/>
+<path class="ld" d="M68 350h34"/>
+<g id="cal"><circle class="cl" cx="68" cy="228" r="18"/><text class="cn" x="68" y="235">1</text>
+<circle class="cl" cx="117" cy="406" r="18"/><text class="cn" x="117" y="413">2</text>
+<circle class="cl" cx="264" cy="396" r="18"/><text class="cn" x="264" y="403">3</text>
+<circle class="cl" cx="564" cy="347" r="18"/><text class="cn" x="564" y="354">4</text>
+<circle class="cl" cx="572" cy="99" r="18"/><text class="cn" x="572" y="106">5</text>
+<circle class="cl" cx="572" cy="219" r="18"/><text class="cn" x="572" y="226">5</text>
+<circle class="cl" cx="265" cy="63" r="18"/><text class="cn" x="265" y="70">6</text>
+<circle class="cl" cx="234" cy="214" r="18"/><text class="cn" x="234" y="221">7</text>
+<circle class="cl" cx="427" cy="269" r="18"/><text class="cn" x="427" y="276">8</text>
+<circle class="cl" cx="118" cy="350" r="18"/><text class="cn" x="118" y="357">9</text></g>
+</svg>
+<figcaption>Figure 1. The Raspberry Pi 3 from above. This is a simplified drawing, not to scale. The microSD slot (1) is on the underside of the board.</figcaption></figure>
+<div class="tw"><table>
+<thead><tr><th>Number</th><th>Part</th><th>What it is for</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>microSD slot</td><td>Holds the card with the operating system. On the underside</td></tr>
+<tr><td>2</td><td>Power port</td><td>Micro USB. Power in only</td></tr>
+<tr><td>3</td><td>HDMI port</td><td>Connects a monitor. Not needed in this guide</td></tr>
+<tr><td>4</td><td>Ethernet port</td><td>Connects a network cable</td></tr>
+<tr><td>5</td><td>USB ports</td><td>Four ports for a keyboard, mouse, or storage</td></tr>
+<tr><td>6</td><td>GPIO pins</td><td>Connect electronics projects. Not needed in this guide</td></tr>
+<tr><td>7</td><td>Main processor</td><td>The larger chip. Takes the larger heat sink</td></tr>
+<tr><td>8</td><td>USB and network chip</td><td>The smaller chip. Takes the smaller heat sink</td></tr>
+<tr><td>9</td><td>Status lights</td><td>Red (<strong>PWR</strong>) shows power. Green (<strong>ACT</strong>) flashes when the Pi uses the card</td></tr>
+</tbody></table></div>
+
+<h2 id="stage-1">Stage 1. Prepare the microSD card</h2>
+<p>Use Raspberry Pi Imager on your computer to put the operating system on the card and store your sign-in and network settings. Do this even if your kit's card came with software on it, because that software is likely to be out of date.</p>
+<ol>
+<li>Go to raspberrypi.com/software, then download, install, and open Raspberry Pi Imager.</li>
+<li>Put the microSD card in your computer's card reader. Copy off any files you want to keep.</li>
+<li>On <strong>Device</strong>, select <strong>Raspberry Pi 3</strong>, then select <strong>Next</strong>.</li>
+<li>On <strong>OS</strong>, select <strong>Raspberry Pi OS (other)</strong>, then <strong>Raspberry Pi OS Lite (64-bit)</strong>. Lite has no desktop, which suits a Pi that runs without a monitor. Select <strong>Next</strong>.</li>
+<li>On <strong>Storage</strong>, select your microSD card. Leave <strong>Exclude system drives</strong> selected, and check the name and size before you select <strong>Next</strong>.</li>
+<li>On <strong>Customisation</strong>, enter the settings in the table below. Select <strong>Next</strong> after each one.</li>
+</ol>
+<div class="tw"><table>
+<thead><tr><th>Screen</th><th>What to enter</th></tr></thead>
+<tbody>
+<tr><td><strong>Hostname</strong></td><td><code>homepi</code>. This is the Pi's name on your network</td></tr>
+<tr><td><strong>Localisation</strong></td><td>Your nearest capital city, time zone, and keyboard layout</td></tr>
+<tr><td><strong>User</strong></td><td>A username in lowercase letters, such as your first name, and a strong password. Record both. You need them in Stage 5</td></tr>
+<tr><td><strong>Wi-Fi</strong></td><td>Your network name and password. If you are using an Ethernet cable, skip this screen</td></tr>
+<tr><td><strong>Remote access</strong></td><td>Turn on <strong>Enable SSH</strong>, then select <strong>Use password authentication</strong></td></tr>
+<tr><td><strong>Raspberry Pi Connect</strong></td><td>Leave off. This guide does not use it</td></tr>
+</tbody></table></div>
+<ol start="7">
+<li>On <strong>Writing</strong>, review your choices and select <strong>Write</strong>.</li>
+</ol>
+<div class="note warn"><p><strong>Warning: the next step permanently erases the selected drive.</strong> If the summary does not show your microSD card, go back to <strong>Storage</strong> and choose again.</p></div>
+<ol start="8">
+<li>Select <strong>I understand, erase and write</strong>. Wait for Imager to finish writing and verifying.</li>
+<li>When the <strong>Done</strong> screen appears, select <strong>Finish</strong> and remove the card.</li>
+</ol>
+<div class="note check"><p><strong>Check:</strong> Imager reached the <strong>Done</strong> screen with no verification error.</p></div>
+
+<h2 id="stage-2">Stage 2. Prepare the board</h2>
+<p>Attach the heat sinks while the board is out of the case and you can reach both chips.</p>
+<ol>
+<li>Touch a grounded metal object, then take the board out of its bag. Hold it by the edges.</li>
+<li>Look for bent pins, loose parts, or cracks. If you find damage, stop and contact the seller.</li>
+<li>Set each heat sink on its chip without removing the backing, to check the fit. The larger one goes on the main processor (7). The smaller one, if you have it, goes on the USB and network chip (8).</li>
+<li>Peel the backing from the larger heat sink. Line it up with the edges of the chip and press down gently for a few seconds. The adhesive is hard to remove, so line it up before you press.</li>
+<li>Repeat for the smaller heat sink.</li>
+</ol>
+<div class="note check"><p><strong>Check:</strong> Each heat sink sits flat, stays on its chip, and does not touch any other metal part.</p></div>
+
+<h2 id="stage-3">Stage 3. Fit the board in the case</h2>
+<p>Put the board in the case before you insert the microSD card. The card sticks out past the edge of the board and can snap if it catches on the case.</p>
+<ol>
+<li>Make sure the microSD slot (1) is empty.</li>
+<li>Open the case and find the wide openings for the USB and Ethernet ports. This is the end where ports 4 and 5 go.</li>
+<li>Tilt the board and slide the USB and Ethernet ports into their openings first.</li>
+<li>Lower the other side until the power, HDMI, and audio ports line up with their openings. Do not force it. If the board does not drop into place, lift it out and try again.</li>
+<li>Press the case together until the clips close.</li>
+</ol>
+<div class="note check"><p><strong>Check:</strong> You can see every port through its opening, the microSD slot is reachable, and nothing rattles.</p></div>
+
+<h2 id="stage-4">Stage 4. Connect the card, network, and power</h2>
+<ol>
+<li>Hold the microSD card with its label facing away from the board, and slide it into the slot (1) until it stops. On a Raspberry Pi 3 it does not click.</li>
+<li>If you are using a cable, connect the Ethernet port (4) to your router.</li>
+<li>Put the Pi on a hard, open surface where air can move around it.</li>
+<li>Connect the power supply to the power port (2), then plug it into the wall. The Pi starts.</li>
+<li>Wait up to five minutes. The first start takes longer than later ones because the Pi applies your settings.</li>
+</ol>
+<div class="note check"><p><strong>Check:</strong> The red light stays on, and the green light flashes on and off without a repeating pattern. A repeating pattern is an error code. See <a href="#light-codes">Light codes</a>.</p></div>
+
+<h2 id="stage-5">Stage 5. Sign in from your computer</h2>
+<p>Use SSH, a secure way to type commands on another computer, to sign in to the Pi. Your computer must be on the same network as the Pi.</p>
+<ol>
+<li>Open <strong>Terminal</strong> on a Mac or Linux computer, or <strong>PowerShell</strong> on Windows.</li>
+<li>Enter this command:
+<pre><code>ssh yourname@homepi.local</code></pre></li>
+<li>The first time you connect, a security message asks whether you want to continue. Type <code>yes</code>.</li>
+<li>Enter the password you set in Stage 1. Nothing appears on screen as you type. This is normal.</li>
+</ol>
+<div class="note check"><p><strong>Check:</strong> The prompt changes to <code>yourname@homepi</code>. Commands you type now run on the Pi.</p></div>
+
+<h2 id="stage-6">Stage 6. Update and confirm the build</h2>
+<ol>
+<li>Download and install the latest updates. This can take several minutes. If you are asked to continue, type <code>y</code>.
+<pre><code>sudo apt update
+sudo apt full-upgrade</code></pre></li>
+<li>Restart the Pi. Your connection closes.
+<pre><code>sudo reboot</code></pre></li>
+<li>Wait about a minute, then sign in again as you did in Stage 5.</li>
+<li>Run each command in this table and compare the result.</li>
+</ol>
+<div class="tw"><table>
+<thead><tr><th>Command</th><th>What it checks</th><th>Good result</th></tr></thead>
+<tbody>
+<tr><td><code>uname -m</code></td><td>64-bit system</td><td><code>aarch64</code></td></tr>
+<tr><td><code>vcgencmd get_throttled</code></td><td>Power supply and heat</td><td><code>throttled=0x0</code></td></tr>
+<tr><td><code>vcgencmd measure_temp</code></td><td>Processor temperature</td><td>Below 80 °C</td></tr>
+<tr><td><code>hostname -I</code></td><td>Network connection</td><td>An address such as <code>192.168.1.50</code></td></tr>
+</tbody></table></div>
+<div class="note check"><p><strong>Check:</strong> All four results match. Your Raspberry Pi is assembled, up to date, and ready to use.</p></div>
+
+<h2 id="shut-down">Shut down safely</h2>
+<p>Always shut down before you unplug the Pi. Cutting the power while the Pi is writing can damage the files on the card.</p>
+<ol>
+<li>Enter this command:
+<pre><code>sudo poweroff</code></pre></li>
+<li>Wait until the green light gives a short series of flashes and stays off. The red light stays on.</li>
+<li>Unplug the power supply. To start the Pi again, plug it back in.</li>
+</ol>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="tw"><table>
+<thead><tr><th>Problem</th><th>Likely cause</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>No lights</td><td>No power</td><td>Try another wall outlet. Check that the plug is fully in the power port (2)</td></tr>
+<tr><td>Red light flickers or goes out</td><td>Not enough power</td><td>Use a 5 V, 2.5 A supply made for the Raspberry Pi 3. Unplug USB devices</td></tr>
+<tr><td>Red light on, green light never flashes</td><td>The Pi cannot read the card</td><td>Unplug the Pi and reinsert the card. If that fails, repeat Stage 1</td></tr>
+<tr><td>Green light flashes in a repeating pattern</td><td>The Pi cannot start</td><td>Count the flashes and see <a href="#light-codes">Light codes</a></td></tr>
+<tr><td>"Could not resolve hostname"</td><td>Your computer cannot find the Pi by name</td><td>Find the Pi's address in your router's list of connected devices, then use <code>ssh yourname@192.168.1.50</code> with that address</td></tr>
+<tr><td>"Connection timed out"</td><td>Wrong address, or the Pi is not on the network</td><td>Check the address. If the Pi is not in the router's list, connect an Ethernet cable, or repeat Stage 1 and re-enter the Wi-Fi details</td></tr>
+<tr><td>"Connection refused"</td><td>SSH is off, or the Pi is still starting</td><td>Wait five minutes and try again. If it still fails, repeat Stage 1 and turn on <strong>Enable SSH</strong></td></tr>
+<tr><td>"Permission denied"</td><td>Wrong username or password</td><td>Use the username and password from Stage 1, not your computer's</td></tr>
+<tr><td><code>get_throttled</code> is not <code>0x0</code></td><td>Low power or too much heat since the last start</td><td>Check the power supply and heat sinks, restart, and run the command again</td></tr>
+</tbody></table></div>
+<h3 id="light-codes">Light codes</h3>
+<p>If the Pi cannot start, the green light repeats a number of long flashes, then short flashes. These are the codes most likely to come from the microSD card. If you see one, repeat Stage 1. If it comes back, try another card.</p>
+<div class="tw"><table>
+<thead><tr><th>Long</th><th>Short</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>3</td><td>General failure to start</td></tr>
+<tr><td>0</td><td>4</td><td>A start file is missing</td></tr>
+<tr><td>0</td><td>7</td><td>The operating system's core file is missing</td></tr>
+<tr><td>2</td><td>1</td><td>The card is not in the right format</td></tr>
+<tr><td>2</td><td>2</td><td>The Pi could not read from the card</td></tr>
+</tbody></table></div>
+
+<h2 id="sources">Sources</h2>
+<p>Screen names, power requirements, and light codes come from the official Raspberry Pi documentation and the source code of Raspberry Pi Imager 2, checked in December 2026.</p>
+<ul>
+<li><a href="https://www.raspberrypi.com/documentation/computers/getting-started.html">Raspberry Pi documentation: Getting started</a></li>
+<li><a href="https://www.raspberrypi.com/documentation/computers/configuration.html">Raspberry Pi documentation: Configuration</a></li>
+<li><a href="https://www.raspberrypi.com/documentation/computers/remote-access.html">Raspberry Pi documentation: Remote access</a></li>
+</ul>
+<a class="next" href="https://kylebushwriting.com/pi-hole-setup/">Next: Block ads on your whole network with Pi-hole &rarr;<span>Turn the Pi you just built into an ad blocker for every device in your home.</span></a>
+</article>
+<footer>
+<p>This is an independent portfolio sample. It is not affiliated with or endorsed by Raspberry Pi Ltd or CanaKit. Written by Kyle Bush. <a href="https://kylebushwriting.com/">Back to portfolio</a></p>
+</footer>
+</main>
+</body>
+</html>
