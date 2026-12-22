@@ -428,14 +428,9 @@ a.thumb:hover img{transform:translateY(-4px)}
 
 <section class="sec" id="portfolio" style="padding-top:48px">
   <div class="wrap">
-    <div class="tabs" role="group" aria-label="Filter projects">
-      <button type="button" data-f="all" aria-pressed="true">All work</button>
-      <button type="button" data-f="id" aria-pressed="false">Instructional design</button>
-      <button type="button" data-f="tw" aria-pressed="false">Technical writing</button>
-    </div>
     <div class="work" id="work-grid">
 
-      <article class="proj ag proj-wide has-thumb" data-t="tw">
+      <article class="proj ag proj-wide has-thumb">
         <a class="thumb two" href="https://kylebushwriting.com/hipaa-breach-rewrite/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><figcaption><span class="ba">Before</span><i>The regulation</i></figcaption><img src="../assets/thumbs/before.jpg" alt="The original federal regulation: dense legal text" width="600" height="800" loading="lazy" decoding="async"></figure><figure><figcaption><span class="ba after">After</span><i>The one-pager</i></figcaption><img src="../assets/thumbs/after.jpg" alt="The rewrite: a one-page action guide" width="600" height="800" loading="lazy" decoding="async"></figure></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">Plain-language rewrite</span></div>
@@ -453,7 +448,7 @@ a.thumb:hover img{transform:translateY(-4px)}
         </div>
       </article>
 
-      <article class="proj vg proj-wide has-thumb" data-t="tw">
+      <article class="proj vg proj-wide has-thumb">
         <a class="thumb two" href="https://kylebushwriting.com/raspberry-pi-3-setup/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><figcaption><span class="ba">Guide 1</span><i>Assembly</i></figcaption><img src="../assets/thumbs/pi.jpg" alt="Page from the Raspberry Pi assembly guide with a labeled board diagram" width="600" height="800" loading="lazy" decoding="async"></figure><figure><figcaption><span class="ba">Guide 2</span><i>Pi-hole</i></figcaption><img src="../assets/thumbs/pihole.jpg" alt="First page of the Pi-hole setup guide" width="600" height="800" loading="lazy" decoding="async"></figure></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">How-to guides</span></div>
@@ -472,7 +467,7 @@ a.thumb:hover img{transform:translateY(-4px)}
         </div>
       </article>
 
-      <article class="proj vg" data-t="id">
+      <article class="proj vg">
         <a class="thumb slide" href="https://kylebushwriting.com/samples/EMDAN-Compliance-Training-Sample.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><img src="../assets/thumbs/emdan.jpg" alt="Title slide of the EMDAN compliance training deck" width="720" height="404" loading="lazy" decoding="async"></figure></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">Compliance training · Instructor-led</span></div>
@@ -491,7 +486,7 @@ a.thumb:hover img{transform:translateY(-4px)}
         </div>
       </article>
 
-      <article class="proj og" data-t="tw">
+      <article class="proj og">
         <a class="thumb" href="https://kylebushwriting.com/google-maps-guide/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><img src="../assets/thumbs/maps.jpg" alt="Page from the Google Maps user guide with an annotated screenshot" width="600" height="800" loading="lazy" decoding="async"></figure></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">End-user documentation</span></div>
@@ -509,7 +504,7 @@ a.thumb:hover img{transform:translateY(-4px)}
         </div>
       </article>
 
-      <article class="proj bg" data-t="tw">
+      <article class="proj bg">
         <a class="thumb" href="https://kylebushwriting.com/fhir-r4-quickstart/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><img src="../assets/thumbs/fhir.jpg" alt="First page of the FHIR R4 API quickstart" width="600" height="800" loading="lazy" decoding="async"></figure></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">API documentation</span></div>
@@ -527,7 +522,7 @@ a.thumb:hover img{transform:translateY(-4px)}
         </div>
       </article>
 
-      <article class="proj vg" data-t="tw">
+      <article class="proj vg">
         <a class="thumb" href="https://github.com/Bushmage/shiftlog-cli/blob/main/docs/user-guide.md" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><img src="../assets/thumbs/shiftlog.jpg" alt="First page of the ShiftLog operator's guide" width="600" height="800" loading="lazy" decoding="async"></figure></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">Developer and operator docs</span></div>
@@ -546,7 +541,7 @@ a.thumb:hover img{transform:translateY(-4px)}
         </div>
       </article>
 
-      <article class="proj bg proj-wide has-thumb" data-t="tw">
+      <article class="proj bg proj-wide has-thumb">
         <a class="thumb" href="https://github.com/Bushmage/mednotate/blob/main/docs/user-guide.md" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><img src="../assets/thumbs/mednotate.jpg" alt="First page of the MedNotate user guide" width="600" height="800" loading="lazy" decoding="async"></figure></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">Developer docs</span></div>
@@ -565,7 +560,7 @@ a.thumb:hover img{transform:translateY(-4px)}
         </div>
       </article>
 
-      <article class="proj ag proj-wide" data-t="id">
+      <article class="proj ag proj-wide">
         <div class="proj-body">
           <div class="proj-top"><span class="cat">eLearning course series</span></div>
           <h3>HIPAA Security Awareness Courses</h3>
@@ -620,19 +615,6 @@ a.thumb:hover img{transform:translateY(-4px)}
     label();
   })();
 
-  // filter: #instructional-design and #technical-writing link straight to a filtered view
-  var btns=document.querySelectorAll(".tabs button"),cards=document.querySelectorAll("#work-grid .proj");
-  var filterHash={all:"",id:"instructional-design",tw:"technical-writing"},byHash={"instructional-design":"id","technical-writing":"tw"};
-  function applyFilter(f){
-    btns.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.f===f?"true":"false");});
-    cards.forEach(function(c){c.hidden=!(f==="all"||c.dataset.t===f);});
-  }
-  btns.forEach(function(b){b.addEventListener("click",function(){
-    applyFilter(b.dataset.f);
-    try{history.replaceState(null,"",filterHash[b.dataset.f]?"#"+filterHash[b.dataset.f]:location.pathname);}catch(_){}
-  });});
-  function fromHash(){var f=byHash[location.hash.slice(1)];applyFilter(f||"all");}
-  window.addEventListener("hashchange",fromHash);fromHash();
 })();
 </script>
 </body>
