@@ -370,6 +370,29 @@ div.course:hover{transform:none;border-color:var(--line)}
 .cta-band .wrap{padding-block:56px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .cta-band h2{font-size:clamp(1.4rem,2.8vw,1.9rem)}
 .cta-band .ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+/* document thumbnails */
+.thumb{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--surface-2),color-mix(in srgb,var(--blue) 10%,var(--surface-2)));border-bottom:1px solid var(--line);aspect-ratio:16/9;display:flex;justify-content:center;align-items:flex-start;gap:5%;padding:22px 6% 0}
+.thumb figure{margin:0;flex:0 1 58%;display:grid;gap:8px;min-width:0}
+.thumb.two figure{flex-basis:42%}
+.thumb img{display:block;width:100%;height:auto;border-radius:8px 8px 0 0;box-shadow:0 10px 28px #0e2a5229,0 0 0 1px #0e2a5214;background:#fff}
+.thumb.slide{align-items:center;padding:6%}
+.thumb.slide figure{flex-basis:86%}
+.thumb.slide img{border-radius:8px}
+.thumb figcaption{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);display:flex;align-items:center;gap:8px}
+.thumb figcaption i{font-style:normal;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--muted)}
+.thumb .ba{display:inline-block;padding:3px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.thumb .ba.after{background:var(--blue);color:#fff;border-color:transparent}
+a.thumb{text-decoration:none;color:inherit}
+@media (max-width:520px){.thumb figcaption i{display:none}}
+a.thumb img{transition:transform .25s}
+a.thumb:hover img{transform:translateY(-4px)}
+.proj-wide.has-thumb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr)}
+.proj-wide.has-thumb .thumb{order:2;aspect-ratio:auto;min-height:100%;border-bottom:0;border-left:1px solid var(--line);align-items:center;padding:32px 6%}
+.proj-wide.has-thumb .thumb figure{flex-basis:62%}
+.proj-wide.has-thumb .thumb.two figure{flex-basis:46%}
+.proj-wide.has-thumb .thumb img{border-radius:8px}
+@media (max-width:900px){.proj-wide.has-thumb{display:flex;flex-direction:column}.proj-wide.has-thumb .thumb{order:0;aspect-ratio:16/10;border-left:0;border-bottom:1px solid var(--line);min-height:0;align-items:flex-start;padding:22px 6% 0}.proj-wide.has-thumb .thumb img{border-radius:8px 8px 0 0}}
 </style>
 </head>
 <body>
@@ -412,6 +435,43 @@ div.course:hover{transform:none;border-color:var(--line)}
     </div>
     <div class="work" id="work-grid">
 
+      <article class="proj ag proj-wide has-thumb" data-t="tw">
+        <a class="thumb two" href="https://kylebushwriting.com/hipaa-breach-rewrite/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><figcaption><span class="ba">Before</span><i>The regulation</i></figcaption><img src="../assets/thumbs/before.jpg" alt="The original federal regulation: dense legal text" width="600" height="800" loading="lazy" decoding="async"></figure><figure><figcaption><span class="ba after">After</span><i>The one-pager</i></figcaption><img src="../assets/thumbs/after.jpg" alt="The rewrite: a one-page action guide" width="600" height="800" loading="lazy" decoding="async"></figure></a>
+        <div class="proj-body">
+          <div class="proj-top"><span class="cat">Plain-language rewrite</span></div>
+          <h3>Before and After: HIPAA Breach Notification Rule</h3>
+          <p class="sum">A federal regulation rewritten as a one-page guide that a small clinic can act on.</p>
+          <dl class="cs">
+            <div><dt>Challenge</dt><dd>The rule runs almost 2,000 words of legal text. A clinic manager with a breach needs to know what to do and by when.</dd></div>
+            <div><dt>Audience</dt><dd>Staff and privacy officers at small clinics, with no legal training.</dd></div>
+            <div><dt>My role</dt><dd>Writer and editor.</dd></div>
+            <div><dt>Approach</dt><dd>Reorganized the rule around the order a clinic would act in, then traced every requirement back to the source so that nothing was lost without a reason.</dd></div>
+            <div><dt>Deliverables</dt><dd>A one-page PDF, the full original text, side-by-side passages, and a requirement trace table.</dd></div>
+          </dl>
+          <div class="tags"><span class="tag">Plain language</span><span class="tag">Editing</span><span class="tag">HIPAA</span><span class="tag">Before and after</span></div>
+          <div class="link-stack"><a class="more" href="https://kylebushwriting.com/hipaa-breach-rewrite/" target="_blank" rel="noopener">See the before and after →</a></div>
+        </div>
+      </article>
+
+      <article class="proj vg proj-wide has-thumb" data-t="tw">
+        <a class="thumb two" href="https://kylebushwriting.com/raspberry-pi-3-setup/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><figcaption><span class="ba">Guide 1</span><i>Assembly</i></figcaption><img src="../assets/thumbs/pi.jpg" alt="Page from the Raspberry Pi assembly guide with a labeled board diagram" width="600" height="800" loading="lazy" decoding="async"></figure><figure><figcaption><span class="ba">Guide 2</span><i>Pi-hole</i></figcaption><img src="../assets/thumbs/pihole.jpg" alt="First page of the Pi-hole setup guide" width="600" height="800" loading="lazy" decoding="async"></figure></a>
+        <div class="proj-body">
+          <div class="proj-top"><span class="cat">How-to guides</span></div>
+          <h3>Raspberry Pi 3 Setup and Pi-hole Ad Blocker</h3>
+          <p class="sum">Two connected guides that take a beginner from a box of parts to an ad blocker for the whole home network.</p>
+          <dl class="cs">
+            <div><dt>Challenge</dt><dd>Hardware assembly, command-line work, and router changes are each easy to get wrong, and a mistake in one shows up later in another.</dd></div>
+            <div><dt>Audience</dt><dd>Beginners with no electronics or command-line experience.</dd></div>
+            <div><dt>My role</dt><dd>Writer: planning, writing, and illustrations.</dd></div>
+            <div><dt>Approach</dt><dd>Written like work instructions: short stages, cautions before the step they apply to, a pass or fail check after each stage, and a test before anything changes for the rest of the household.</dd></div>
+            <div><dt>Deliverables</dt><dd>Two guides with original diagrams, troubleshooting tables, and steps to undo the change.</dd></div>
+          </dl>
+          <div class="tags"><span class="tag">How-to guide</span><span class="tag">Work instructions</span><span class="tag">Hardware</span><span class="tag">Command line</span></div>
+          <div class="link-stack"><a class="more" href="https://kylebushwriting.com/raspberry-pi-3-setup/" target="_blank" rel="noopener">Read the assembly guide →</a>
+          <a class="more" href="https://kylebushwriting.com/pi-hole-setup/" target="_blank" rel="noopener">Read the Pi-hole guide →</a></div>
+        </div>
+      </article>
+
       <article class="proj ag proj-wide" data-t="id">
         <div class="proj-body">
           <div class="proj-top"><span class="cat">eLearning course series</span></div>
@@ -439,6 +499,7 @@ div.course:hover{transform:none;border-color:var(--line)}
       </article>
 
       <article class="proj vg" data-t="id">
+        <a class="thumb slide" href="https://kylebushwriting.com/samples/EMDAN-Compliance-Training-Sample.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><img src="../assets/thumbs/emdan.jpg" alt="Title slide of the EMDAN compliance training deck" width="720" height="404" loading="lazy" decoding="async"></figure></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">Compliance training · Instructor-led</span></div>
           <h3>EMDAN FDA Compliance Training</h3>
@@ -456,42 +517,8 @@ div.course:hover{transform:none;border-color:var(--line)}
         </div>
       </article>
 
-      <article class="proj ag" data-t="tw">
-        <div class="proj-body">
-          <div class="proj-top"><span class="cat">Plain-language rewrite</span></div>
-          <h3>Before and After: HIPAA Breach Notification Rule</h3>
-          <p class="sum">A federal regulation rewritten as a one-page guide that a small clinic can act on.</p>
-          <dl class="cs">
-            <div><dt>Challenge</dt><dd>The rule runs almost 2,000 words of legal text. A clinic manager with a breach needs to know what to do and by when.</dd></div>
-            <div><dt>Audience</dt><dd>Staff and privacy officers at small clinics, with no legal training.</dd></div>
-            <div><dt>My role</dt><dd>Writer and editor.</dd></div>
-            <div><dt>Approach</dt><dd>Reorganized the rule around the order a clinic would act in, then traced every requirement back to the source so that nothing was lost without a reason.</dd></div>
-            <div><dt>Deliverables</dt><dd>A one-page PDF, the full original text, side-by-side passages, and a requirement trace table.</dd></div>
-          </dl>
-          <div class="tags"><span class="tag">Plain language</span><span class="tag">Editing</span><span class="tag">HIPAA</span><span class="tag">Before and after</span></div>
-          <div class="link-stack"><a class="more" href="https://kylebushwriting.com/hipaa-breach-rewrite/" target="_blank" rel="noopener">See the before and after →</a></div>
-        </div>
-      </article>
-
-      <article class="proj vg" data-t="tw">
-        <div class="proj-body">
-          <div class="proj-top"><span class="cat">How-to guides</span></div>
-          <h3>Raspberry Pi 3 Setup and Pi-hole Ad Blocker</h3>
-          <p class="sum">Two connected guides that take a beginner from a box of parts to an ad blocker for the whole home network.</p>
-          <dl class="cs">
-            <div><dt>Challenge</dt><dd>Hardware assembly, command-line work, and router changes are each easy to get wrong, and a mistake in one shows up later in another.</dd></div>
-            <div><dt>Audience</dt><dd>Beginners with no electronics or command-line experience.</dd></div>
-            <div><dt>My role</dt><dd>Writer: planning, writing, and illustrations.</dd></div>
-            <div><dt>Approach</dt><dd>Written like work instructions: short stages, cautions before the step they apply to, a pass or fail check after each stage, and a test before anything changes for the rest of the household.</dd></div>
-            <div><dt>Deliverables</dt><dd>Two guides with original diagrams, troubleshooting tables, and steps to undo the change.</dd></div>
-          </dl>
-          <div class="tags"><span class="tag">How-to guide</span><span class="tag">Work instructions</span><span class="tag">Hardware</span><span class="tag">Command line</span></div>
-          <div class="link-stack"><a class="more" href="https://kylebushwriting.com/raspberry-pi-3-setup/" target="_blank" rel="noopener">Read the assembly guide →</a>
-          <a class="more" href="https://kylebushwriting.com/pi-hole-setup/" target="_blank" rel="noopener">Read the Pi-hole guide →</a></div>
-        </div>
-      </article>
-
       <article class="proj og" data-t="tw">
+        <a class="thumb" href="https://kylebushwriting.com/google-maps-guide/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><img src="../assets/thumbs/maps.jpg" alt="Page from the Google Maps user guide with an annotated screenshot" width="600" height="800" loading="lazy" decoding="async"></figure></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">End-user documentation</span></div>
           <h3>Google Maps on the Web: User Guide</h3>
@@ -509,6 +536,7 @@ div.course:hover{transform:none;border-color:var(--line)}
       </article>
 
       <article class="proj bg" data-t="tw">
+        <a class="thumb" href="https://kylebushwriting.com/fhir-r4-quickstart/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><img src="../assets/thumbs/fhir.jpg" alt="First page of the FHIR R4 API quickstart" width="600" height="800" loading="lazy" decoding="async"></figure></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">API documentation</span></div>
           <h3>FHIR R4 API Quickstart</h3>
@@ -526,6 +554,7 @@ div.course:hover{transform:none;border-color:var(--line)}
       </article>
 
       <article class="proj vg" data-t="tw">
+        <a class="thumb" href="https://github.com/Bushmage/shiftlog-cli/blob/main/docs/user-guide.md" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><img src="../assets/thumbs/shiftlog.jpg" alt="First page of the ShiftLog operator's guide" width="600" height="800" loading="lazy" decoding="async"></figure></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">Developer and operator docs</span></div>
           <h3>ShiftLog CLI</h3>
@@ -543,7 +572,8 @@ div.course:hover{transform:none;border-color:var(--line)}
         </div>
       </article>
 
-      <article class="proj bg proj-wide" data-t="tw">
+      <article class="proj bg proj-wide has-thumb" data-t="tw">
+        <a class="thumb" href="https://github.com/Bushmage/mednotate/blob/main/docs/user-guide.md" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><figure><img src="../assets/thumbs/mednotate.jpg" alt="First page of the MedNotate user guide" width="600" height="800" loading="lazy" decoding="async"></figure></a>
         <div class="proj-body">
           <div class="proj-top"><span class="cat">Developer docs</span></div>
           <h3>MedNotate CLI</h3>
